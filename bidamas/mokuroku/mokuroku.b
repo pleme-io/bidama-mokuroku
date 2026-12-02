@@ -2877,6 +2877,30 @@ def graph_table(dir, name)
   render(g)
 end
 
+@doc """
+graph_home: The verb graph's row directory: `mokuroku/graph` under the first root of a BLUE_PATH value that holds it, else `bidamas/mokuroku/graph`, where a checkout of blue keeps it.
+
+    graph_home("") #=> "bidamas/mokuroku/graph"
+"""
+def graph_home(blue_path)
+  here = find_first(
+    (r) -> path_exists(path_join(r, "mokuroku/graph")),
+    blue_path_roots(blue_path)
+  )
+  if here.nil?
+    "bidamas/mokuroku/graph"
+  else
+    path_join(here, "mokuroku/graph")
+  end
+end
+
+test "graph_home finds the graph under the first BLUE_PATH root that holds it"
+  root = path_join(getenv("TMPDIR", "/tmp"), "mokuroku-ut-graph-home")
+  mkdir_p(path_join(root, "mokuroku/graph"))
+  assert graph_home("/nonexistent:#{root}") == path_join(root, "mokuroku/graph")
+  assert graph_home("/nonexistent") == "bidamas/mokuroku/graph"
+end
+
 test "pkg_optional reads a trailing slot only when the record carries it"
   assert pkg_optional([], 0).nil?
   assert pkg_optional(%w[a b c], 1) == "b"
