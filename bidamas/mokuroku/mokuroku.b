@@ -305,6 +305,15 @@ def blue_path_roots(blue_path)
 end
 
 @doc """
+package_roots: Every root a project's packages are read from: its own packages root first, then each root of a BLUE_PATH value, once.
+
+    package_roots("/r/bidamas", "/a::/r/bidamas:/b") #=> ["/r/bidamas", "/a", "/b"]
+"""
+def package_roots(own, blue_path)
+  concat_lists([own], reject((r) -> r == own, blue_path_roots(blue_path)))
+end
+
+@doc """
 package_dirs: Package directories under a root: any directory holding a Bluefile.
 """
 def package_dirs(root)
