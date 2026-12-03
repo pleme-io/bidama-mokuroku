@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "bluefile_b3": "b3:ccfc63371f32e1e41c60390163d2d8ec7e43a121a578a0284c33ae9b58eb78eb",
+  "bluefile_b3": "b3:cf1819cf5a53adecf70ded70c9fb77e36f644cb559ab5779f382c2caf0bcc87a",
   "manifest": {
     "schema": 1,
     "name": "bidama-mokuroku",
@@ -22,7 +22,8 @@
         "inputs": [
           "bidamas",
           "heni"
-        ]
+        ],
+        "stage": "ci"
       }
     },
     "apps": {},

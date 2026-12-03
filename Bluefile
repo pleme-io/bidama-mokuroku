@@ -6,4 +6,4 @@ tool("duckdb")
 catalog("bidamas/CATALOG.md")
 coverage("gen/test-beside.b")
 
-check("heni-mutations", "gen/heni-gate.b", %w[bidamas heni])
+check("heni-mutations", "gen/heni-gate.b", %w[bidamas heni], {stage: :ci})
