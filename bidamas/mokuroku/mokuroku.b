@@ -638,10 +638,6 @@ def registered_only(ledger, records)
   filter((r) -> contains?(ledger, "| `#{first(r)}` |"), records)
 end
 
-def pkg_version(r)
-  r[1]
-end
-
 def pkg_needs(r)
   r[2]
 end
@@ -838,7 +834,7 @@ def pkg_needs_text(r)
 end
 
 def pkg_summary_row(r)
-  "| [`#{first(r)}`](##{first(r)}) | #{pkg_version(r)} | #{pkg_tier(r)} | #{md_cell(pkg_needs_text(r))} | #{to_s(pkg_tests(r))} | #{to_s(size(pkg_entries(r)))} | #{md_cell(pkg_gloss(r))} |"
+  "| [`#{first(r)}`](##{first(r)}) | #{second(r)} | #{pkg_tier(r)} | #{md_cell(pkg_needs_text(r))} | #{to_s(pkg_tests(r))} | #{to_s(size(pkg_entries(r)))} | #{md_cell(pkg_gloss(r))} |"
 end
 
 @doc """
@@ -1083,7 +1079,7 @@ def package_section(r)
       [
         "## #{first(r)}",
         "",
-        "`#{first(r)}` #{pkg_version(r)} · needs: #{pkg_needs_text(r)}",
+        "`#{first(r)}` #{second(r)} · needs: #{pkg_needs_text(r)}",
         "",
         md_cell(pkg_gloss(r)),
         "",
