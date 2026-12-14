@@ -1020,7 +1020,7 @@ def quality_drift(text, records)
       end
     end
   )
-  names = map(retsu::first, records)
+  names = map(first, records)
   concat_lists(
     computed,
     map(
