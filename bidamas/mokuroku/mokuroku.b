@@ -3721,7 +3721,7 @@ test "a duplicate verb, space, vocabulary row or edge is refused by name"
     [%w[a::p pairs a::p w], %w[a::p pairs a::p w]],
     %w[p p]
   )
-  assert map(why, g[:refusals]) ==
+  assert map(second, g[:refusals]) ==
     [
       "verb a::p is declared twice",
       "vocab p is declared twice",
