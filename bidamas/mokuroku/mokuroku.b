@@ -639,7 +639,7 @@ def registered_only(ledger, records)
 end
 
 def pkg_name(r)
-  r[0]
+  first(r)
 end
 
 def pkg_version(r)
