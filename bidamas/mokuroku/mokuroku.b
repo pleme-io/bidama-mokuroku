@@ -638,10 +638,6 @@ def registered_only(ledger, records)
   filter((r) -> contains?(ledger, "| `#{first(r)}` |"), records)
 end
 
-def pkg_name(r)
-  first(r)
-end
-
 def pkg_version(r)
   r[1]
 end
@@ -730,7 +726,7 @@ def definition_owners(records)
   flat_map(
     records,
     fn(r)
-      map((n) -> [n, pkg_name(r)], unique(map((e) -> first(e), pkg_entries(r))))
+      map((n) -> [n, first(r)], unique(map((e) -> first(e), pkg_entries(r))))
     end
   )
 end
@@ -770,7 +766,7 @@ def namespace_duplicates(records)
     fn(r)
       names = map((e) -> first(e), pkg_entries(r))
       map(
-        (n) -> [pkg_name(r), n],
+        (n) -> [first(r), n],
         filter((n) -> size(filter((m) -> m == n, names)) > 1, unique(names))
       )
     end
@@ -842,7 +838,7 @@ def pkg_needs_text(r)
 end
 
 def pkg_summary_row(r)
-  "| [`#{pkg_name(r)}`](##{pkg_name(r)}) | #{pkg_version(r)} | #{pkg_tier(r)} | #{md_cell(pkg_needs_text(r))} | #{to_s(pkg_tests(r))} | #{to_s(size(pkg_entries(r)))} | #{md_cell(pkg_gloss(r))} |"
+  "| [`#{first(r)}`](##{first(r)}) | #{pkg_version(r)} | #{pkg_tier(r)} | #{md_cell(pkg_needs_text(r))} | #{to_s(pkg_tests(r))} | #{to_s(size(pkg_entries(r)))} | #{md_cell(pkg_gloss(r))} |"
 end
 
 @doc """
@@ -941,7 +937,7 @@ files and its lock.
     pkg_quality_row(["p", "1", [], "", [["f", "f()", ["f: one."]]], 2]) #=> "| [`p`](#p) | 1/1 | 2 | — | — | — | — |"
 """
 def pkg_quality_row(r)
-  "| [`#{pkg_name(r)}`](##{pkg_name(r)}) | #{join(quality_cells(r), " | ")} |"
+  "| [`#{first(r)}`](##{first(r)}) | #{join(quality_cells(r), " | ")} |"
 end
 
 @doc """
@@ -1006,10 +1002,10 @@ def quality_drift(text, records)
   computed = flat_map(
     records,
     fn(r)
-      have = get(stated, pkg_name(r))
+      have = get(stated, first(r))
       want = quality_cells(r)
       if have.nil?
-        [[pkg_name(r), "row", "absent", "present"]]
+        [[first(r), "row", "absent", "present"]]
       else
         flat_map(
           range(0, size(quality_columns)),
@@ -1017,14 +1013,14 @@ def quality_drift(text, records)
             if have[i] == want[i]
               []
             else
-              [[pkg_name(r), quality_columns[i], have[i], want[i]]]
+              [[first(r), quality_columns[i], have[i], want[i]]]
             end
           end
         )
       end
     end
   )
-  names = map(pkg_name, records)
+  names = map(retsu::first, records)
   concat_lists(
     computed,
     map(
@@ -1049,7 +1045,7 @@ def other_name(r, e)
     if contains?(name, "::")
       ""
     elsif starts_with?(name, p)
-      "`#{pkg_name(r)}::#{join(drop(size(chars(p)), chars(name)), "")}`"
+      "`#{first(r)}::#{join(drop(size(chars(p)), chars(name)), "")}`"
     else
       "`#{p}#{name}` (old)"
     end
@@ -1076,7 +1072,7 @@ def def_row(r, builtins, e)
   else
     ""
   end
-  "| `#{pkg_name(r)}::#{md_cell(e[1])}` | #{other_name(r, e)} | #{shares} | #{entry_waivers(e)} | #{md_cell(first_line_or_blank(e[2]))} |"
+  "| `#{first(r)}::#{md_cell(e[1])}` | #{other_name(r, e)} | #{shares} | #{entry_waivers(e)} | #{md_cell(first_line_or_blank(e[2]))} |"
 end
 
 def package_section(r)
@@ -1085,9 +1081,9 @@ def package_section(r)
   join(
     concat_lists(
       [
-        "## #{pkg_name(r)}",
+        "## #{first(r)}",
         "",
-        "`#{pkg_name(r)}` #{pkg_version(r)} · needs: #{pkg_needs_text(r)}",
+        "`#{first(r)}` #{pkg_version(r)} · needs: #{pkg_needs_text(r)}",
         "",
         md_cell(pkg_gloss(r)),
         "",
@@ -1824,7 +1820,7 @@ def verb_meanings(root)
           if is_empty(e[2])
             m
           else
-            parts = split("#{pkg_name(r)}::#{first(e)}", "::")
+            parts = split("#{first(r)}::#{first(e)}", "::")
             verb = last(parts)
             assoc(
               m,
