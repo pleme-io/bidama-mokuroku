@@ -44,7 +44,7 @@ use("junjo", [:sort_by])
 
 use("kiwari", [:scm_string])
 
-use("kyohi", %i[kinds refusal why])
+use("kyohi", %i[kinds refusal])
 use("moji", %i[bracketed drop_chars])
 
 use(
