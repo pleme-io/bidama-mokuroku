@@ -654,21 +654,7 @@ edge(
   "calendar part honors month length"
 )
 
-edge(
-  "jikan::month",
-  :composes,
-  "hizuke::month_of",
-  "calendar field of an instant"
-)
-
 edge("jikan::weekday", :composes, "hizuke::weekday_of", "weekday of the date")
-
-edge(
-  "jikan::year",
-  :composes,
-  "hizuke::year_of",
-  "calendar field of an instant"
-)
 
 edge("jikan::round", :composes, "jikan::between", "distance to each boundary")
 edge("jikan::since", :composes, "jikan::between", "between(instant, now)")

@@ -161,20 +161,6 @@ verb(
 
 verb(
   "hizuke",
-  "month_of",
-  {
-    kind: :pure,
-    shape: "month_of(date) -> int",
-    laterals: [],
-    fleet: nil,
-    today: "exists:hizuke",
-    wave: 0,
-    origin: "A"
-  }
-)
-
-verb(
-  "hizuke",
   "nth_weekday",
   {
     kind: :pure,
@@ -226,20 +212,6 @@ verb(
     fleet: nil,
     today: "partial:hizuke",
     meaning: "whether the date is Saturday or Sunday",
-    wave: 0,
-    origin: "A"
-  }
-)
-
-verb(
-  "hizuke",
-  "year_of",
-  {
-    kind: :pure,
-    shape: "year_of(date) -> int",
-    laterals: [],
-    fleet: nil,
-    today: "exists:hizuke",
     wave: 0,
     origin: "A"
   }
@@ -337,7 +309,6 @@ edge(
 
 edge("hizuke::iso_week", :pairs, "hizuke::weekday_of", "week and day")
 edge("hizuke::day_of", :pairs, "jikan::day", "date form and instant form")
-edge("hizuke::month_of", :pairs, "jikan::month", "date form and instant form")
 
 edge(
   "hizuke::weekday_of",
@@ -345,8 +316,6 @@ edge(
   "jikan::weekday",
   "date form and instant form"
 )
-
-edge("hizuke::year_of", :pairs, "jikan::year", "date form and instant form")
 
 edge(
   "hizuke::days_in",
