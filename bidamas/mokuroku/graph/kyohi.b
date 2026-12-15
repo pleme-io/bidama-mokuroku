@@ -44,20 +44,6 @@ verb(
 
 verb(
   "kyohi",
-  "kind",
-  {
-    kind: :pure,
-    shape: "kind(refusal) -> keyword",
-    laterals: ["error"],
-    fleet: nil,
-    today: "exists:kyohi",
-    wave: 0,
-    origin: "D"
-  }
-)
-
-verb(
-  "kyohi",
   "kinds",
   {
     kind: :pure,
@@ -126,20 +112,6 @@ verb(
   }
 )
 
-verb(
-  "kyohi",
-  "why",
-  {
-    kind: :pure,
-    shape: "why(refusal) -> text",
-    laterals: ["error"],
-    fleet: nil,
-    today: "exists:kyohi",
-    wave: 0,
-    origin: "D"
-  }
-)
-
 edge(
   "kyohi::enforce",
   :composes,
@@ -149,15 +121,7 @@ edge(
 
 edge("kyohi::check", :composes, "kyohi::kinds", "the kinds of the findings")
 
-edge(
-  "kyohi::ledger",
-  :generalizes,
-  "kyohi::kind",
-  "kinds with status and retry"
-)
-
 edge("kyohi::ledger", :guards, "kengen?::permit", "denied is a ledger kind")
-edge("kyohi::kinds", :lifts, "kyohi::kind", "kind of each refusal")
 
 edge(
   "kyohi::check",
@@ -166,7 +130,6 @@ edge(
   "enforce is the raising form of check"
 )
 
-edge("kyohi::refusal", :pairs, "kyohi::kind", "a refusal has a kind")
 edge("kyohi::standing", :refines, "kyohi::check", "entries left standing")
 
 edge(
@@ -178,5 +141,3 @@ edge(
 
 edge("kyohi::retryable?", :requires, "kyohi::ledger", "reads the retry column")
 edge("kyohi::check", :requires, "kyohi::refusal", "a finding is a refusal")
-edge("kyohi::kind", :requires, "kyohi::refusal", "reads a refusal")
-edge("kyohi::why", :requires, "kyohi::refusal", "reads a refusal")
