@@ -10,5 +10,29 @@
     "file": "mokuroku.b",
     "find": "filter((r) -> contains?(ledger, \"| `#{first(r)}` |\"), records)",
     "replace": "filter((r) -> not contains?(ledger, \"| `#{first(r)}` |\"), records)"
+  },
+  {
+    "name": "the name gate refuses a home the baseline does not record",
+    "file": "mokuroku.b",
+    "find": "        not every?((h) -> member?(h, recorded), last(g))",
+    "replace": "        true"
+  },
+  {
+    "name": "a protocol verb is no collision",
+    "file": "mokuroku.b",
+    "find": "        not member?(first(g), protocol) and\n",
+    "replace": "        true and\n"
+  },
+  {
+    "name": "the gate judges only rows touching an owned package",
+    "file": "mokuroku.b",
+    "find": "      any?((h) -> member?(before_first(h, \"/\"), owned), last(g)) and\n",
+    "replace": "      true and\n"
+  },
+  {
+    "name": "a name with one home is no collision",
+    "file": "mokuroku.b",
+    "find": "filter((g) -> size(last(g)) > 1, rows)",
+    "replace": "filter((g) -> size(last(g)) > 0, rows)"
   }
 ]

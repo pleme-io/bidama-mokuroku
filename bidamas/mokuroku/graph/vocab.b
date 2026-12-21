@@ -2714,6 +2714,21 @@ vocab(
 )
 
 vocab(
+  "main",
+  {
+    subject: "program",
+    args: [],
+    opts: false,
+    returns: "status",
+    raises: [],
+    kind: :effect,
+    meaning: "a program's entry: run with its argv and environment",
+    ref: nil,
+    status: :decided
+  }
+)
+
+vocab(
   "map",
   {
     subject: "xs",
@@ -4463,6 +4478,21 @@ vocab(
     raises: ["conflict"],
     kind: :effect,
     meaning: "end a pending change as kept or rolled back",
+    ref: nil,
+    status: :decided
+  }
+)
+
+vocab(
+  "settings",
+  {
+    subject: "program",
+    args: [],
+    opts: false,
+    returns: "settings",
+    raises: [],
+    kind: :pure,
+    meaning: "the knob set a program or package reads, as a settei model",
     ref: nil,
     status: :decided
   }

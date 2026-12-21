@@ -45,7 +45,11 @@ use("junjo", [:sort_by])
 use("kiwari", [:scm_string])
 
 use("kyohi", %i[kinds refusal])
-use("moji", %i[bracketed drop_chars])
+
+use(
+  "moji",
+  %i[after_first after_last before_first before_last bracketed drop_chars]
+)
 
 use(
   "retsu",
@@ -748,6 +752,120 @@ def name_collisions_touching(records, owned)
   filter(
     (g) -> some((pkg) -> contains(owned, pkg), last(g)),
     name_collisions(records)
+  )
+end
+
+@doc """
+home_of: where an entry lives: its package, or the package's level for a `level::name` entry.
+
+    home_of("chozou", "teeburu::model") #=> "chozou/teeburu"
+    home_of("kueri", "model") #=> "kueri"
+"""
+def home_of(pkg, entry)
+  if contains?(entry, "::")
+    "#{pkg}/#{replace(before_last(entry, "::"), "::", "/")}"
+  else
+    pkg
+  end
+end
+
+@doc """
+bare_of: an entry's name without its level.
+
+    bare_of("teeburu::model") #=> "model"
+"""
+def bare_of(entry)
+  if contains?(entry, "::")
+    after_last(entry, "::")
+  else
+    entry
+  end
+end
+
+@doc """
+name_homes: [name, [home…]] for every bare name two or more homes define, a home being a package or one of its levels: the rows the one-word-per-meaning gate judges, sorted by name.
+
+    name_homes([]) #=> []
+"""
+def name_homes(records)
+  pairs = flat_map(
+    records,
+    fn(r)
+      map(
+        (e) -> [bare_of(first(e)), home_of(first(r), first(e))],
+        pkg_entries(r)
+      )
+    end
+  )
+  owners = blue::group_by(pairs, (p) -> first(p))
+  rows = map(
+    (n) -> [n, sort_by((h) -> h, unique(map((p) -> last(p), get(owners, n))))],
+    unique(map((p) -> first(p), pairs))
+  )
+  sort_by((g) -> first(g), filter((g) -> size(last(g)) > 1, rows))
+end
+
+@doc """
+names_baseline: the name rows as the baseline text the gate reads, one `name: home home…` line each.
+
+    names_baseline([["model", %w[kueri touei]]]) #=> "model: kueri touei\n"
+"""
+def names_baseline(rows)
+  join(map((g) -> unlines(["#{first(g)}: #{join(last(g), " ")}"]), rows), "")
+end
+
+@doc """
+read_names_baseline: a baseline text as a map from name to its recorded homes; a line that is not `name: homes` is skipped.
+
+    read_names_baseline("model: kueri touei\n")["model"] #=> %w[kueri touei]
+"""
+def read_names_baseline(text)
+  reduce(
+    fn(acc, line)
+      if contains?(line, ": ")
+        assoc(
+          acc,
+          before_first(line, ": "),
+          split(after_first(line, ": "), " ")
+        )
+      else
+        acc
+      end
+    end,
+    {},
+    split(text or "", line_break)
+  )
+end
+
+@doc """
+protocol_verbs: the verbs a contracts table names: one contract, many bodies, one meaning, so a name with a row is no collision.
+
+    protocol_verbs("verb\tsubject\nrender\tvalue\n") #=> ["render"]
+"""
+def protocol_verbs(tsv)
+  map(
+    (l) -> before_first(l, "\t"),
+    filter(
+      (l) -> l != "" and not starts_with?(l, "verb\t"),
+      split(tsv or "", line_break)
+    )
+  )
+end
+
+@doc """
+name_gate: the name rows the gate refuses: each touches an owned package, names no protocol verb, and holds a home its baseline row does not record. A row the baseline records whole passes, so the baseline only shrinks.
+
+    name_gate([["model", %w[kueri touei]]], ["kueri"], [], {"model" => %w[kueri touei]}) #=> []
+"""
+def name_gate(rows, owned, protocol, baseline)
+  filter(
+    fn(g)
+      recorded = get(baseline, first(g)) or []
+      any?((h) -> member?(before_first(h, "/"), owned), last(g)) and
+        not member?(first(g), protocol) and
+        not every?((h) -> member?(h, recorded), last(g))
+    end,
+    rows
   )
 end
 
@@ -3274,6 +3392,54 @@ test "two packages defining one name is a collision; distinct names are not"
   assert is_empty(name_collisions([a, c])) == true
   assert size(name_collisions_touching([a, b, c], ["c"])) == 0
   assert size(name_collisions_touching([a, b, c], ["b"])) == 1
+end
+
+test "the name gate refuses a new home for a name, passes a recorded or protocol one, and lets the baseline shrink"
+  kueri = ["kueri", "0.1.0", [], "", [["model", "model(q)", []]], 0]
+  chozou = [
+    "chozou",
+    "0.1.0",
+    [],
+    "",
+    [
+      ["teeburu::model", "model(e)", []],
+      ["teeburu::evolve", "evolve(a, b)", []]
+    ],
+    0
+  ]
+  touei = [
+    "touei",
+    "0.1.0",
+    [],
+    "",
+    [["model", "model(f)", []], ["render", "render(m)", []]],
+    0
+  ]
+  fixture = [
+    "fixture",
+    "0.1.0",
+    [],
+    "",
+    [["model", "model(x)", []], ["render", "render(x)", []]],
+    0
+  ]
+  today = name_homes([kueri, chozou, touei])
+  assert today == [["model", %w[chozou/teeburu kueri touei]]]
+  baseline = read_names_baseline(names_baseline(today))
+  assert name_gate(today, ["touei"], [], baseline) == []
+  four = name_homes([kueri, chozou, touei, fixture])
+  assert map(
+    (g) -> first(g),
+    name_gate(four, ["fixture"], ["render"], baseline)
+  ) == ["model"]
+  assert name_gate(four, ["fixture"], %w[render model], baseline) == []
+  assert name_gate(four, ["kueri"], ["render"], baseline) != []
+  assert name_gate(four, ["retsu"], ["render"], baseline) == []
+  shrunk = name_homes([chozou, touei])
+  assert name_gate(shrunk, ["touei"], [], baseline) == []
+  assert protocol_verbs(
+    unlines(["verb\tsubject", "render\tvalue", "main\tprogram"])
+  ) == %w[render main]
 end
 
 test "a package that defines one name twice does not collide with itself"
