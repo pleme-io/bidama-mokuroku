@@ -44,7 +44,7 @@ verb(
     shape: "cost(usage, price) -> money",
     laterals: [],
     fleet: "arnes-loop",
-    today: "absent",
+    today: "exists:sodan",
     meaning: "what a usage record costs at a price",
     wave: 1,
     origin: "G"

@@ -14,7 +14,7 @@ verb(
     shape: "bump(version, part) -> version",
     laterals: [],
     fleet: nil,
-    today: "absent",
+    today: "exists:touroku/bajon",
     meaning: "next major, minor, patch or prerelease",
     wave: 1,
     origin: "E"
@@ -44,7 +44,7 @@ verb(
     shape: "compare(a, b) -> -1, 0 or 1",
     laterals: [],
     fleet: nil,
-    today: "absent",
+    today: "exists:touroku/bajon",
     meaning: "order two versions by their scheme",
     wave: 1,
     origin: "E"
@@ -104,7 +104,7 @@ verb(
     shape: "parse(text, scheme) -> version",
     laterals: ["validate"],
     fleet: nil,
-    today: "absent",
+    today: "exists:touroku/bajon",
     meaning: "text into a version, semver or calver",
     wave: 1,
     origin: "E"
@@ -134,7 +134,7 @@ verb(
     shape: "render(version) -> text",
     laterals: ["serialize"],
     fleet: nil,
-    today: "absent",
+    today: "exists:touroku/bajon",
     meaning: "a version as canonical text",
     wave: 1,
     origin: "E"
