@@ -806,27 +806,27 @@ def name_homes(records)
 end
 
 @doc """
-names_baseline: the name rows as the baseline text the gate reads, one `name: home home…` line each.
+names_baseline: the name rows as the baseline text the gate reads, one `name<TAB>home home…` line each.
 
-    names_baseline([["model", %w[kueri touei]]]) #=> "model: kueri touei\n"
+    names_baseline([["model", %w[kueri touei]]]) #=> "model\tkueri touei\n"
 """
 def names_baseline(rows)
-  join(map((g) -> unlines(["#{first(g)}: #{join(last(g), " ")}"]), rows), "")
+  join(map((g) -> unlines(["#{first(g)}\t#{join(last(g), " ")}"]), rows), "")
 end
 
 @doc """
-read_names_baseline: a baseline text as a map from name to its recorded homes; a line that is not `name: homes` is skipped.
+read_names_baseline: a baseline text as a map from name to its recorded homes; a line that is not `name<TAB>homes` is skipped.
 
-    read_names_baseline("model: kueri touei\n")["model"] #=> %w[kueri touei]
+    read_names_baseline("model\tkueri touei\n")["model"] #=> %w[kueri touei]
 """
 def read_names_baseline(text)
   reduce(
     fn(acc, line)
-      if contains?(line, ": ")
+      if contains?(line, "\t")
         assoc(
           acc,
-          before_first(line, ": "),
-          split(after_first(line, ": "), " ")
+          before_first(line, "\t"),
+          split(after_first(line, "\t"), " ")
         )
       else
         acc
