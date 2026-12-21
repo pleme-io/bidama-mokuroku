@@ -1,4 +1,10 @@
-space("zumen", {status: :ratified})
+space(
+  "zumen",
+  {
+    status: :ratified,
+    gloss: "diagrams and charts: declare, lay out, render and lint diagrams, charts and drawings"
+  }
+)
 
 verb(
   "zumen",

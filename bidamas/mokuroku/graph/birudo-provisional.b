@@ -1,4 +1,10 @@
-space("birudo?", {status: :provisional})
+space(
+  "birudo?",
+  {
+    status: :provisional,
+    gloss: "the build tool: build, check, format, bench and document a project's sources"
+  }
+)
 
 verb(
   "birudo?",

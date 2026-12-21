@@ -1,4 +1,10 @@
-space("yobidashi?", {status: :provisional})
+space(
+  "yobidashi?",
+  {
+    status: :provisional,
+    gloss: "serverless functions: deploy, invoke, list and limit function runs"
+  }
+)
 
 verb(
   "yobidashi?",

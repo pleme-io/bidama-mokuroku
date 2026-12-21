@@ -1,4 +1,10 @@
-space("kouchiku?", {status: :provisional})
+space(
+  "kouchiku?",
+  {
+    status: :provisional,
+    gloss: "infrastructure as code: plan, check, apply and destroy typed resource stacks"
+  }
+)
 
 verb(
   "kouchiku?",

@@ -1,4 +1,10 @@
-space("tanni?", {status: :provisional})
+space(
+  "tanni?",
+  {
+    status: :provisional,
+    gloss: "physical units: quantities with dimensions, conversion and dimension checks"
+  }
+)
 
 verb(
   "tanni?",

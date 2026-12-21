@@ -1,4 +1,10 @@
-space("hinagata?", {status: :provisional})
+space(
+  "hinagata?",
+  {
+    status: :provisional,
+    gloss: "templates and code generation: fill templates, expand macros, generate from a spec"
+  }
+)
 
 verb(
   "hinagata?",

@@ -1,4 +1,10 @@
-space("gurafu", {status: :ratified})
+space(
+  "gurafu",
+  {
+    status: :ratified,
+    gloss: "graph algorithms: paths, flows, components, coloring and closures over nodes and edges"
+  }
+)
 
 verb(
   "gurafu",

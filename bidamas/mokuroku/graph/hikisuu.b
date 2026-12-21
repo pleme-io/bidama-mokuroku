@@ -1,4 +1,10 @@
-space("hikisuu", {status: :ratified})
+space(
+  "hikisuu",
+  {
+    status: :ratified,
+    gloss: "command-line arguments: parse a command line by a spec; help text and completions"
+  }
+)
 
 verb(
   "hikisuu",

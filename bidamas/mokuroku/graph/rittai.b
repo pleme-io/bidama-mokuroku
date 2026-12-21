@@ -1,4 +1,10 @@
-space("rittai", {status: :ratified})
+space(
+  "rittai",
+  {
+    status: :ratified,
+    gloss: "solid geometry: meshes, volume, booleans, transforms and STL or OBJ text"
+  }
+)
 
 verb(
   "rittai",

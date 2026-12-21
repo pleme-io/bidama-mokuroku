@@ -1,4 +1,10 @@
-space("kinyuu?", {status: :provisional})
+space(
+  "kinyuu?",
+  {
+    status: :provisional,
+    gloss: "money and ledgers: allocation, currency, amortization, present value and sealed balances"
+  }
+)
 
 verb(
   "kinyuu?",

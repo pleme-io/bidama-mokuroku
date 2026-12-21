@@ -1,4 +1,10 @@
-space("shinsuu", {status: :ratified})
+space(
+  "shinsuu",
+  {
+    status: :ratified,
+    gloss: "binary data: integers in either byte order, varints, sizes and checksums"
+  }
+)
 
 verb(
   "shinsuu",

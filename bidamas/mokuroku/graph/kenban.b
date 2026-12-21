@@ -1,4 +1,10 @@
-space("kenban", {status: :ratified})
+space(
+  "kenban",
+  {
+    status: :ratified,
+    gloss: "keyboard bindings: the default key bindings handed to arnes"
+  }
+)
 
 verb(
   "kenban",

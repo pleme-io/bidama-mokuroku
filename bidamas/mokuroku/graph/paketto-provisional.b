@@ -1,4 +1,10 @@
-space("paketto?", {status: :provisional})
+space(
+  "paketto?",
+  {
+    status: :provisional,
+    gloss: "package management: resolve, lock, fetch and verify package dependencies"
+  }
+)
 
 verb(
   "paketto?",

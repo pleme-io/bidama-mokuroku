@@ -1,4 +1,10 @@
-space("chigai?", {status: :provisional})
+space(
+  "chigai?",
+  {
+    status: :provisional,
+    gloss: "diffs of texts and sequences: hunks, LCS, patches and three-way merge"
+  }
+)
 
 verb(
   "chigai?",

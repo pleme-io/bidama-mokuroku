@@ -1,4 +1,10 @@
-space("bajon?", {status: :provisional})
+space(
+  "bajon?",
+  {
+    status: :provisional,
+    gloss: "version numbers: parse, order, bump and constrain semver or calver versions"
+  }
+)
 
 verb(
   "bajon?",

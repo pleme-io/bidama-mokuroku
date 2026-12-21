@@ -1,4 +1,10 @@
-space("rokku?", {status: :provisional})
+space(
+  "rokku?",
+  {
+    status: :provisional,
+    gloss: "distributed locks: named locks, leases, fencing tokens, barriers and leadership"
+  }
+)
 
 verb(
   "rokku?",

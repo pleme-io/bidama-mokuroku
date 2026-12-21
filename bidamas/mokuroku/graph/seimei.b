@@ -1,4 +1,10 @@
-space("seimei", {status: :ratified})
+space(
+  "seimei",
+  {
+    status: :ratified,
+    gloss: "cellular automata: one generation of a grid of cells"
+  }
+)
 
 verb(
   "seimei",

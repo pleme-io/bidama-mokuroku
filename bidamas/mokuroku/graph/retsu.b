@@ -1,4 +1,7 @@
-space("retsu", {status: :ratified})
+space(
+  "retsu",
+  {status: :ratified, gloss: "lists: build, join, map, filter, count and slice"}
+)
 
 verb(
   "retsu",

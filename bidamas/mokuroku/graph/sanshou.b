@@ -1,4 +1,7 @@
-space("sanshou", {status: :ratified})
+space(
+  "sanshou",
+  {status: :ratified, gloss: "file references: the file mentions in a prompt"}
+)
 
 verb(
   "sanshou",

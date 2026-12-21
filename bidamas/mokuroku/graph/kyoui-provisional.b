@@ -1,4 +1,10 @@
-space("kyoui?", {status: :provisional})
+space(
+  "kyoui?",
+  {
+    status: :provisional,
+    gloss: "threat detection: baselines, anomalies, alert rules and honeytokens over security events"
+  }
+)
 
 verb(
   "kyoui?",

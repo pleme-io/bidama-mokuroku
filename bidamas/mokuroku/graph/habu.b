@@ -1,4 +1,10 @@
-space("habu", {status: :ratified})
+space(
+  "habu",
+  {
+    status: :ratified,
+    gloss: "a code-host API: issues, pull requests, workflow runs and paged API items"
+  }
+)
 
 verb(
   "habu",

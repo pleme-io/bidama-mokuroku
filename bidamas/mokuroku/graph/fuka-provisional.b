@@ -1,4 +1,10 @@
-space("fuka?", {status: :provisional})
+space(
+  "fuka?",
+  {
+    status: :provisional,
+    gloss: "chaos and load testing: inject faults, bound their blast radius, verify a steady state"
+  }
+)
 
 verb(
   "fuka?",

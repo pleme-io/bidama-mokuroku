@@ -1,4 +1,10 @@
-space("shihyou", {status: :ratified})
+space(
+  "shihyou",
+  {
+    status: :ratified,
+    gloss: "service metrics and SLOs: objectives, burn rates and delivery measures (DORA)"
+  }
+)
 
 verb(
   "shihyou",

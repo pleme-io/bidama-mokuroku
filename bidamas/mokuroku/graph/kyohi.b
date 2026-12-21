@@ -1,4 +1,10 @@
-space("kyohi", {status: :ratified})
+space(
+  "kyohi",
+  {
+    status: :ratified,
+    gloss: "refusals as data: a kind and a reason, checked, enforced and mapped to an exit status"
+  }
+)
 
 verb(
   "kyohi",

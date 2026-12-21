@@ -1,4 +1,10 @@
-space("tsuiseki?", {status: :provisional})
+space(
+  "tsuiseki?",
+  {
+    status: :provisional,
+    gloss: "distributed tracing: trace context, spans, critical paths and correlated telemetry; not object or motion tracking"
+  }
+)
 
 verb(
   "tsuiseki?",

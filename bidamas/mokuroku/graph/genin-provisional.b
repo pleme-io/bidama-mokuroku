@@ -1,4 +1,10 @@
-space("genin?", {status: :provisional})
+space(
+  "genin?",
+  {
+    status: :provisional,
+    gloss: "debugging and root cause: attach a debugger, read crash dumps, bisect and rank causes"
+  }
+)
 
 verb(
   "genin?",

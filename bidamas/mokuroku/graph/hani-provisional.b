@@ -1,4 +1,10 @@
-space("hani?", {status: :provisional})
+space(
+  "hani?",
+  {
+    status: :provisional,
+    gloss: "ranges and intervals: overlap, containment, union, gaps and length"
+  }
+)
 
 verb(
   "hani?",

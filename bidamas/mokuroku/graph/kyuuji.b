@@ -1,4 +1,10 @@
-space("kyuuji", {status: :ratified})
+space(
+  "kyuuji",
+  {
+    status: :ratified,
+    gloss: "HTTP serving: routes, responses, streams, webhooks, compression and probes"
+  }
+)
 
 verb(
   "kyuuji",

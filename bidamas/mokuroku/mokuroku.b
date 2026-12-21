@@ -2089,6 +2089,25 @@ def finds_vocab(g)
   )
 end
 
+@doc """
+finds_gloss: a g12-gloss finding for every space that states no meaning in its `gloss`, judged only when the graph came from row files, since a TSV table has no gloss column.
+
+    finds_gloss({spaces: [{name: "a", gloss: nil}]}) #=> [{kind: "g12-gloss", scope: "a", subject: "a"}]
+"""
+def finds_gloss(g)
+  if g[:glosses] == :untabled
+    []
+  else
+    map(
+      (s) -> finding("g12-gloss", s[:name], s[:name]),
+      filter(
+        (s) -> s[:gloss].nil? or blue::trim(s[:gloss]) == "",
+        get_or(g, :spaces, [])
+      )
+    )
+  end
+end
+
 def needs_edges(g)
   filter((e) -> member?(e[:rel], %w[composes requires]), g[:edges])
 end
@@ -2476,7 +2495,10 @@ def graph_findings(g)
   sort_keyed(
     (f) -> "#{f[:kind]} #{f[:subject]}",
     concat_lists(
-      concat_lists(finds_meaning(g), finds_vocab(g)),
+      concat_lists(
+        concat_lists(finds_meaning(g), finds_vocab(g)),
+        finds_gloss(g)
+      ),
       concat_lists(
         concat_lists(finds_cycle(g), finds_wave(g)),
         concat_lists(finds_inverse(g), finds_edges(g))
@@ -2506,6 +2528,7 @@ def finding_kinds()
     g9-relation
     g10-unbound
     g11-untested
+    g12-gloss
   ]
 end
 
@@ -2745,7 +2768,8 @@ def graph_from_tsv(verbs_text, edges_text, vocab_text)
     edges:,
     vocab:,
     laterals: [],
-    refusals: []
+    refusals: [],
+    glosses: :untabled
   }
   assoc(
     g,
@@ -4189,6 +4213,56 @@ test "g11-untested is a kind the baseline measures"
     %w[kazu moji]
   assert map((m) -> m[:size], finding_measurements(found, "g11-untested")) ==
     [2, 1]
+end
+
+def gl_graph()
+  graph_assemble(
+    [
+      file_graph(
+        "a.b",
+        unlines(["space(\"a\", {status: :ratified, gloss: \"files on disk\"})"])
+      ),
+      file_graph("b.b", unlines(["space(\"b\", {status: :ratified})"])),
+      file_graph(
+        "c-provisional.b",
+        unlines(["space(\"c?\", {status: :provisional, gloss: \" \"})"])
+      )
+    ]
+  )
+end
+
+test "g12 names a space whose row states no gloss, and a blank gloss states none"
+  g = gl_graph
+  assert g[:refusals] == []
+  assert map((f) -> f[:subject], finds_gloss(g)) == %w[b c?]
+  assert map((f) -> f[:kind], finds_gloss(g)) == %w[g12-gloss g12-gloss]
+  assert fx_kinds(g) == ["g12-gloss b", "g12-gloss c?"]
+end
+
+test "g12 is a kind the baseline measures, and a recorded row is its typed off switch"
+  assert member?("g12-gloss", finding_kinds)
+  found = finds_gloss(gl_graph)
+  assert kinds(graph_verdict(found, "")) == %i[unrecorded unrecorded]
+  assert graph_verdict(found, unlines(["g12-gloss: b 1", "g12-gloss: c? 1"])) ==
+    []
+  assert kinds(graph_verdict(found, unlines(["g12-gloss: b 1"]))) ==
+    [:unrecorded]
+end
+
+test "a graph read from TSV tables has no gloss column and is not held to g12"
+  g = ux_graph(ux_rows)
+  assert size(g[:spaces]) > 0
+  assert finds_gloss(g) == []
+end
+
+test "every space of the committed graph states its meaning in its gloss"
+  home = graph_home(getenv("BLUE_PATH", ""))
+  g = graph_load(home)
+  assert size(g[:spaces]) > 100
+  assert graph_verdict(
+    finds_gloss(g),
+    read_file(path_join(home, "graph.baseline"))
+  ) == []
 end
 
 test "corpus_packages reads each package's name and text from a root, and the probe refuses an empty root"

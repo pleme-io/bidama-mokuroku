@@ -1,4 +1,10 @@
-space("himitsu", {status: :ratified})
+space(
+  "himitsu",
+  {
+    status: :ratified,
+    gloss: "secrets management: authenticate to a backend, add, seal, place and audit secrets"
+  }
+)
 
 verb(
   "himitsu",

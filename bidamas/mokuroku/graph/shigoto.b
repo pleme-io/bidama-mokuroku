@@ -1,4 +1,10 @@
-space("shigoto", {status: :ratified})
+space(
+  "shigoto",
+  {
+    status: :ratified,
+    gloss: "jobs and scheduling: delayed and recurring jobs, leases, parallelism bounds and compensation"
+  }
+)
 
 verb(
   "shigoto",

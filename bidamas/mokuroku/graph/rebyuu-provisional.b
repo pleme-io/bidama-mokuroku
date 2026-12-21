@@ -1,4 +1,10 @@
-space("rebyuu?", {status: :provisional})
+space(
+  "rebyuu?",
+  {
+    status: :provisional,
+    gloss: "code review: reviewers, approvals, blocks, comment threads and merge by policy"
+  }
+)
 
 verb(
   "rebyuu?",

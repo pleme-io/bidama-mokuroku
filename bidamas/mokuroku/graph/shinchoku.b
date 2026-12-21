@@ -1,4 +1,10 @@
-space("shinchoku", {status: :ratified})
+space(
+  "shinchoku",
+  {
+    status: :ratified,
+    gloss: "reconciler progress: generations, phase and sampling until settled or stalled"
+  }
+)
 
 verb(
   "shinchoku",

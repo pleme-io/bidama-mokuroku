@@ -1,4 +1,10 @@
-space("hizuke", {status: :ratified})
+space(
+  "hizuke",
+  {
+    status: :ratified,
+    gloss: "calendar dates: weekdays, working days, holidays and fiscal years"
+  }
+)
 
 verb(
   "hizuke",

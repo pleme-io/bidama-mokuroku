@@ -1,4 +1,10 @@
-space("kumiawase", {status: :ratified})
+space(
+  "kumiawase",
+  {
+    status: :ratified,
+    gloss: "combinatorics: count choices, permutations, combinations and partitions without enumerating"
+  }
+)
 
 verb(
   "kumiawase",

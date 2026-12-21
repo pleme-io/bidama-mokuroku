@@ -1,4 +1,10 @@
-space("tehai", {status: :ratified})
+space(
+  "tehai",
+  {
+    status: :ratified,
+    gloss: "remote Nix builders: the live builder set and where nix reads it"
+  }
+)
 
 verb(
   "tehai",

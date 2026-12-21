@@ -1,4 +1,10 @@
-space("gamen?", {status: :provisional})
+space(
+  "gamen?",
+  {
+    status: :provisional,
+    gloss: "user-interface trees: render, diff and patch views; focus, accessibility and locale text"
+  }
+)
 
 verb(
   "gamen?",

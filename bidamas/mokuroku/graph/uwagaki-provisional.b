@@ -1,4 +1,10 @@
-space("uwagaki?", {status: :provisional})
+space(
+  "uwagaki?",
+  {
+    status: :provisional,
+    gloss: "environments and config overlays: targets, promotion order, resolved diffs and freezes"
+  }
+)
 
 verb(
   "uwagaki?",

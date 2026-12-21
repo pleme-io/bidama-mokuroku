@@ -1,4 +1,10 @@
-space("shuusei", {status: :ratified})
+space(
+  "shuusei",
+  {
+    status: :ratified,
+    gloss: "amending declared data: put, delete, merge and upsert at a path, purely"
+  }
+)
 
 verb(
   "shuusei",

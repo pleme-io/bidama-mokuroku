@@ -1,4 +1,10 @@
-space("kokusai?", {status: :provisional})
+space(
+  "kokusai?",
+  {
+    status: :provisional,
+    gloss: "internationalization: locale messages, collation, money, dates and text direction"
+  }
+)
 
 verb(
   "kokusai?",

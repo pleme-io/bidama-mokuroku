@@ -1,4 +1,10 @@
-space("hadome", {status: :ratified})
+space(
+  "hadome",
+  {
+    status: :ratified,
+    gloss: "the ratchet: measured debt rows that may shrink or hold, never grow, with dated waivers"
+  }
+)
 
 verb(
   "hadome",

@@ -1,4 +1,10 @@
-space("nikkusu", {status: :ratified})
+space(
+  "nikkusu",
+  {
+    status: :ratified,
+    gloss: "Nix source as a tree: parse, query attribute paths and print back losslessly"
+  }
+)
 
 verb(
   "nikkusu",

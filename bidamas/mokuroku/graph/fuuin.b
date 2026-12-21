@@ -1,4 +1,10 @@
-space("fuuin", {status: :ratified})
+space(
+  "fuuin",
+  {
+    status: :ratified,
+    gloss: "key cryptography: generate, derive, wrap, rotate and erase keys; envelope encryption"
+  }
+)
 
 verb(
   "fuuin",

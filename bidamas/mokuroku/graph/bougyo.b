@@ -1,4 +1,10 @@
-space("bougyo", {status: :ratified})
+space(
+  "bougyo",
+  {
+    status: :ratified,
+    gloss: "request defense at a server edge: identity, policy, rate limits, CORS, CSP, CSRF and audit"
+  }
+)
 
 verb(
   "bougyo",

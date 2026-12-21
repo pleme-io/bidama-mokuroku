@@ -1,4 +1,10 @@
-space("shougai?", {status: :provisional})
+space(
+  "shougai?",
+  {
+    status: :provisional,
+    gloss: "incident response: open incidents, page and acknowledge, severity, status and drills"
+  }
+)
 
 verb(
   "shougai?",

@@ -1,4 +1,10 @@
-space("shuugou", {status: :ratified})
+space(
+  "shuugou",
+  {
+    status: :ratified,
+    gloss: "sets: membership, building and counting; bitsets for small integers"
+  }
+)
 
 verb(
   "shuugou",

@@ -1,4 +1,10 @@
-space("byouga?", {status: :provisional})
+space(
+  "byouga?",
+  {
+    status: :provisional,
+    gloss: "rendering: views, passes, shaders, colors and offscreen drawing of a scene"
+  }
+)
 
 verb(
   "byouga?",

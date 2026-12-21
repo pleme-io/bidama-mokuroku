@@ -1,4 +1,10 @@
-space("raifusaikuru", {status: :ratified})
+space(
+  "raifusaikuru",
+  {
+    status: :ratified,
+    gloss: "durable lifecycles: start, run, cancel and compensate persisted instances (sagas)"
+  }
+)
 
 verb(
   "raifusaikuru",

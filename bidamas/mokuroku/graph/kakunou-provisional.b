@@ -1,4 +1,10 @@
-space("kakunou?", {status: :provisional})
+space(
+  "kakunou?",
+  {
+    status: :provisional,
+    gloss: "key-value stores: get, set, batch, scan by prefix and compact"
+  }
+)
 
 verb(
   "kakunou?",

@@ -1,4 +1,10 @@
-space("kenkou?", {status: :provisional})
+space(
+  "kenkou?",
+  {
+    status: :provisional,
+    gloss: "service health and SLOs: probes, verdicts, error budgets and burn rates"
+  }
+)
 
 verb(
   "kenkou?",

@@ -1,4 +1,10 @@
-space("moji", {status: :ratified})
+space(
+  "moji",
+  {
+    status: :ratified,
+    gloss: "text strings: case, bytes, code points, comparison and near matches"
+  }
+)
 
 verb(
   "moji",

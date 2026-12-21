@@ -1,4 +1,10 @@
-space("waku", {status: :ratified})
+space(
+  "waku",
+  {
+    status: :ratified,
+    gloss: "capability frames: what a program may name, depend on and own, and the meet of two frames"
+  }
+)
 
 verb(
   "waku",

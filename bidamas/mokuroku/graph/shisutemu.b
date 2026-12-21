@@ -1,4 +1,10 @@
-space("shisutemu", {status: :ratified})
+space(
+  "shisutemu",
+  {
+    status: :ratified,
+    gloss: "running processes: run a command to completion and read its status and output"
+  }
+)
 
 verb(
   "shisutemu",

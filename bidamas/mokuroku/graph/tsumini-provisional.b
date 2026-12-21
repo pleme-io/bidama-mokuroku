@@ -1,4 +1,10 @@
-space("tsumini?", {status: :provisional})
+space(
+  "tsumini?",
+  {
+    status: :provisional,
+    gloss: "container images: build, lint, index, copy and diff OCI images"
+  }
+)
 
 verb(
   "tsumini?",

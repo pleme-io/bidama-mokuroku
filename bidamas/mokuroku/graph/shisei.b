@@ -1,4 +1,10 @@
-space("shisei", {status: :ratified})
+space(
+  "shisei",
+  {
+    status: :ratified,
+    gloss: "enforcement posture: promote audit to enforce on evidence; replay what enforcing would refuse"
+  }
+)
 
 verb(
   "shisei",

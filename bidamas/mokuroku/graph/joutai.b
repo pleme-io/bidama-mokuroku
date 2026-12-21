@@ -1,4 +1,4 @@
-space("joutai", {status: :ratified})
+space("joutai", {status: :ratified, gloss: "the status line: one piece of it"})
 
 verb(
   "joutai",

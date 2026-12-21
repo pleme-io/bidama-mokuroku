@@ -1,4 +1,10 @@
-space("bakkuappu?", {status: :provisional})
+space(
+  "bakkuappu?",
+  {
+    status: :provisional,
+    gloss: "backups: snapshot, copy, restore-test and prune backups of data"
+  }
+)
 
 verb(
   "bakkuappu?",

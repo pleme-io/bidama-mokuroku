@@ -1,4 +1,10 @@
-space("kansuu", {status: :ratified})
+space(
+  "kansuu",
+  {
+    status: :ratified,
+    gloss: "function combinators: curry, memoize, partial application, iteration and fixed points"
+  }
+)
 
 verb(
   "kansuu",

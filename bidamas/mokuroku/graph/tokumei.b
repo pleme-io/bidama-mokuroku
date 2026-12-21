@@ -1,4 +1,10 @@
-space("tokumei", {status: :ratified})
+space(
+  "tokumei",
+  {
+    status: :ratified,
+    gloss: "privacy: personal-data labels, consent, differential privacy, tokenization and erasure"
+  }
+)
 
 verb(
   "tokumei",

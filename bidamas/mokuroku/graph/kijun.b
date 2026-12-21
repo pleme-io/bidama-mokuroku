@@ -1,4 +1,10 @@
-space("kijun", {status: :ratified})
+space(
+  "kijun",
+  {
+    status: :ratified,
+    gloss: "repo standards: hold a repo to its rules, explain each rule and ratchet recorded debt"
+  }
+)
 
 verb(
   "kijun",

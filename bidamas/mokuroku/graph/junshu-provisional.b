@@ -1,4 +1,10 @@
-space("junshu?", {status: :provisional})
+space(
+  "junshu?",
+  {
+    status: :provisional,
+    gloss: "compliance: NIST, CIS, FedRAMP or SOC2 controls, test packs, evidence and certification"
+  }
+)
 
 verb(
   "junshu?",

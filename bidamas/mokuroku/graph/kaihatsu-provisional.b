@@ -1,4 +1,10 @@
-space("kaihatsu?", {status: :provisional})
+space(
+  "kaihatsu?",
+  {
+    status: :provisional,
+    gloss: "the developer workflow: bootstrap a checkout, doctor tools, run local CI and onboarding steps"
+  }
+)
 
 verb(
   "kaihatsu?",

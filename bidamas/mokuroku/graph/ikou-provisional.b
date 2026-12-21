@@ -1,4 +1,10 @@
-space("ikou?", {status: :provisional})
+space(
+  "ikou?",
+  {
+    status: :provisional,
+    gloss: "data migrations: run, mark, lint and backfill schema and data migrations in order"
+  }
+)
 
 verb(
   "ikou?",

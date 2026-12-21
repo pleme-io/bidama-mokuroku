@@ -1,4 +1,10 @@
-space("chishiki?", {status: :provisional})
+space(
+  "chishiki?",
+  {
+    status: :provisional,
+    gloss: "a knowledge base of pages: fetch, search, link, dedupe and export wiki pages"
+  }
+)
 
 verb(
   "chishiki?",

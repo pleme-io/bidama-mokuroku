@@ -1,4 +1,10 @@
-space("mokei?", {status: :provisional})
+space(
+  "mokei?",
+  {
+    status: :provisional,
+    gloss: "ML model calls: classify, extract, embed, prompt budgets, examples and usage cost"
+  }
+)
 
 verb(
   "mokei?",

@@ -1,4 +1,10 @@
-space("chuuzou", {status: :ratified})
+space(
+  "chuuzou",
+  {
+    status: :ratified,
+    gloss: "board images: a checked program emitted, linked and measured as a firmware image"
+  }
+)
 
 verb(
   "chuuzou",

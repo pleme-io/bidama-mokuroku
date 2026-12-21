@@ -1,4 +1,10 @@
-space("kirikae", {status: :ratified})
+space(
+  "kirikae",
+  {
+    status: :ratified,
+    gloss: "system generations: activate, roll back and verify the current NixOS generation"
+  }
+)
 
 verb(
   "kirikae",

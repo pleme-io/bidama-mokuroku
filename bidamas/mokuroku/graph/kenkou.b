@@ -1,4 +1,4 @@
-space("kenkou", {status: :ratified})
+space("kenkou", {status: :ratified, gloss: "one MCP health probe step"})
 
 verb(
   "kenkou",

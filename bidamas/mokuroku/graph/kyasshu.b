@@ -1,4 +1,10 @@
-space("kyasshu", {status: :ratified})
+space(
+  "kyasshu",
+  {
+    status: :ratified,
+    gloss: "caches: get, put, expire, invalidate and flush cached entries"
+  }
+)
 
 verb(
   "kyasshu",

@@ -1,4 +1,10 @@
-space("kurasuta", {status: :ratified})
+space(
+  "kurasuta",
+  {
+    status: :ratified,
+    gloss: "Kubernetes clusters: get, list, diff, watch and authorize cluster objects"
+  }
+)
 
 verb(
   "kurasuta",

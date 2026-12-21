@@ -1,4 +1,10 @@
-space("bunpou?", {status: :provisional})
+space(
+  "bunpou?",
+  {
+    status: :provisional,
+    gloss: "grammars as data: declare, check, lex and parse by grammar rules"
+  }
+)
 
 verb(
   "bunpou?",

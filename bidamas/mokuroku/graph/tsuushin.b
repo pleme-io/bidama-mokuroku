@@ -1,4 +1,10 @@
-space("tsuushin", {status: :ratified})
+space(
+  "tsuushin",
+  {
+    status: :ratified,
+    gloss: "HTTP clients: requests, auth flows, caching, validators and resumable downloads"
+  }
+)
 
 verb(
   "tsuushin",

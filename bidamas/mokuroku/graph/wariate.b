@@ -1,4 +1,10 @@
-space("wariate", {status: :ratified})
+space(
+  "wariate",
+  {
+    status: :ratified,
+    gloss: "model routing: pick and explain which model route answers the next turn"
+  }
+)
 
 verb(
   "wariate",

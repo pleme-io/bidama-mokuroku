@@ -1,4 +1,10 @@
-space("tenkai?", {status: :provisional})
+space(
+  "tenkai?",
+  {
+    status: :provisional,
+    gloss: "progressive rollouts: canary steps, analysis, soak holds, freezes and gates"
+  }
+)
 
 verb(
   "tenkai?",

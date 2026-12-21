@@ -1,4 +1,10 @@
-space("jisho", {status: :ratified})
+space(
+  "jisho",
+  {
+    status: :ratified,
+    gloss: "maps (dictionaries): get, put, filter and list keyed entries"
+  }
+)
 
 verb(
   "jisho",

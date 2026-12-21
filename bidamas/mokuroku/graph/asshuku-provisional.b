@@ -1,4 +1,10 @@
-space("asshuku?", {status: :provisional})
+space(
+  "asshuku?",
+  {
+    status: :provisional,
+    gloss: "compression and archives: pack, shrink, restore and inspect archive files"
+  }
+)
 
 verb(
   "asshuku?",

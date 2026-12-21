@@ -1,4 +1,10 @@
-space("souko?", {status: :provisional})
+space(
+  "souko?",
+  {
+    status: :provisional,
+    gloss: "object storage (buckets): put, get, copy, delete and list objects by key"
+  }
+)
 
 verb(
   "souko?",

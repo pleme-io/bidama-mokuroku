@@ -1,4 +1,10 @@
-space("gyouretsu", {status: :ratified})
+space(
+  "gyouretsu",
+  {
+    status: :ratified,
+    gloss: "linear algebra and tensors: matrices, norms, factorizations and compiled tensor graphs"
+  }
+)
 
 verb(
   "gyouretsu",

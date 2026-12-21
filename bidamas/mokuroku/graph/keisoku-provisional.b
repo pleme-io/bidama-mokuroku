@@ -1,4 +1,10 @@
-space("keisoku?", {status: :provisional})
+space(
+  "keisoku?",
+  {
+    status: :provisional,
+    gloss: "performance measurement: benchmarks, profiles, metric series and their comparison"
+  }
+)
 
 verb(
   "keisoku?",

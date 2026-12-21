@@ -1,4 +1,10 @@
-space("messeeji?", {status: :provisional})
+space(
+  "messeeji?",
+  {
+    status: :provisional,
+    gloss: "message brokers: publish, consume, acknowledge and track consumer offsets"
+  }
+)
 
 verb(
   "messeeji?",

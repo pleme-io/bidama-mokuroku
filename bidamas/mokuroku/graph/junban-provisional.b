@@ -1,4 +1,10 @@
-space("junban?", {status: :provisional})
+space(
+  "junban?",
+  {
+    status: :provisional,
+    gloss: "in-memory queues: FIFO and priority queues, peek, pop and capacity"
+  }
+)
 
 verb(
   "junban?",

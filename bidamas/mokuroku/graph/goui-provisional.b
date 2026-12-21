@@ -1,4 +1,10 @@
-space("goui?", {status: :provisional})
+space(
+  "goui?",
+  {
+    status: :provisional,
+    gloss: "distributed consensus: leases, elections, membership, replicated logs and logical clocks"
+  }
+)
 
 verb(
   "goui?",

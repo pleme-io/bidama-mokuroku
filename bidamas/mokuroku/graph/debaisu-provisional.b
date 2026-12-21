@@ -1,4 +1,10 @@
-space("debaisu?", {status: :provisional})
+space(
+  "debaisu?",
+  {
+    status: :provisional,
+    gloss: "hardware devices: bus frames, sensor calibration and fusion, flashing and pin checks"
+  }
+)
 
 verb(
   "debaisu?",

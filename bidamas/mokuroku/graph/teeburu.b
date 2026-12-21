@@ -1,4 +1,10 @@
-space("teeburu", {status: :ratified})
+space(
+  "teeburu",
+  {
+    status: :ratified,
+    gloss: "SQL databases: connections, transactions, statements and table schemas"
+  }
+)
 
 verb(
   "teeburu",

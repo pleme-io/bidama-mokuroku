@@ -1,4 +1,10 @@
-space("saiten?", {status: :provisional})
+space(
+  "saiten?",
+  {
+    status: :provisional,
+    gloss: "model evaluation: eval cases, judge agreement, calibration, comparison and data checks"
+  }
+)
 
 verb(
   "saiten?",

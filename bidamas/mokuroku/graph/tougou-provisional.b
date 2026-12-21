@@ -1,4 +1,10 @@
-space("tougou?", {status: :provisional})
+space(
+  "tougou?",
+  {
+    status: :provisional,
+    gloss: "CRDT replication: version vectors, deltas and convergent replicated counters and sets"
+  }
+)
 
 verb(
   "tougou?",

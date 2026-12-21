@@ -1,4 +1,10 @@
-space("toukei", {status: :ratified})
+space(
+  "toukei",
+  {
+    status: :ratified,
+    gloss: "statistics: summaries, histograms, tests, intervals, averages and autocorrelation"
+  }
+)
 
 verb(
   "toukei",

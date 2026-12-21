@@ -1,4 +1,10 @@
-space("chizu?", {status: :provisional})
+space(
+  "chizu?",
+  {
+    status: :provisional,
+    gloss: "map geometry: bearings, boxes, buffers, cells and containment of map features"
+  }
+)
 
 verb(
   "chizu?",

@@ -1,4 +1,10 @@
-space("danpen", {status: :ratified})
+space(
+  "danpen",
+  {
+    status: :ratified,
+    gloss: "GraphQL documents: parse, check against a schema, compose fragments, render and hash"
+  }
+)
 
 verb(
   "danpen",

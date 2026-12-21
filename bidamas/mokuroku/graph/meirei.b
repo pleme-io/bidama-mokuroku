@@ -1,4 +1,10 @@
-space("meirei", {status: :ratified})
+space(
+  "meirei",
+  {
+    status: :ratified,
+    gloss: "slash commands: the built-in command that lists commands"
+  }
+)
 
 verb(
   "meirei",

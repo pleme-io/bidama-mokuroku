@@ -1,4 +1,10 @@
-space("akutaa?", {status: :provisional})
+space(
+  "akutaa?",
+  {
+    status: :provisional,
+    gloss: "actor processes: spawn, message, supervise and link processes across nodes; not stage or film actors"
+  }
+)
 
 verb(
   "akutaa?",

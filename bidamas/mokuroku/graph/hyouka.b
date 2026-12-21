@@ -1,4 +1,10 @@
-space("hyouka", {status: :ratified})
+space(
+  "hyouka",
+  {
+    status: :ratified,
+    gloss: "Nix evaluation and builds: realise derivations, run flake checks, copy closures, GC the store"
+  }
+)
 
 verb(
   "hyouka",

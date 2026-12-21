@@ -1,4 +1,10 @@
-space("gazou?", {status: :provisional})
+space(
+  "gazou?",
+  {
+    status: :provisional,
+    gloss: "images and video: decode, encode, crop, convert, compare and demux pixels and streams"
+  }
+)
 
 verb(
   "gazou?",

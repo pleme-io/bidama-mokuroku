@@ -1,4 +1,10 @@
-space("hosuto?", {status: :provisional})
+space(
+  "hosuto?",
+  {
+    status: :provisional,
+    gloss: "fleet hosts: inventory, facts, drift and converging a host to its declared system"
+  }
+)
 
 verb(
   "hosuto?",

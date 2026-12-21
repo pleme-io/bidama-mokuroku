@@ -1,4 +1,10 @@
-space("ran", {status: :ratified})
+space(
+  "ran",
+  {
+    status: :ratified,
+    gloss: "seeded randomness: next values, split seeds and random walks"
+  }
+)
 
 verb(
   "ran",

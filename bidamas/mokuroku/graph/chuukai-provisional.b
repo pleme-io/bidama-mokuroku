@@ -1,4 +1,10 @@
-space("chuukai?", {status: :provisional})
+space(
+  "chuukai?",
+  {
+    status: :provisional,
+    gloss: "the service mesh and proxy: route, balance, retry, mirror and drain traffic to upstreams"
+  }
+)
 
 verb(
   "chuukai?",

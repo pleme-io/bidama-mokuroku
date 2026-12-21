@@ -1,4 +1,10 @@
-space("bunri?", {status: :provisional})
+space(
+  "bunri?",
+  {
+    status: :provisional,
+    gloss: "sandboxing: run code inside a granted profile of syscalls, hosts and imports"
+  }
+)
 
 verb(
   "bunri?",

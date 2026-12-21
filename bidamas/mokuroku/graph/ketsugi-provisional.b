@@ -1,4 +1,10 @@
-space("ketsugi?", {status: :provisional})
+space(
+  "ketsugi?",
+  {
+    status: :provisional,
+    gloss: "decision records (ADRs): record, relate, query and revisit architectural decisions"
+  }
+)
 
 verb(
   "ketsugi?",

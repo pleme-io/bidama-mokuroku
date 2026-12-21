@@ -1,4 +1,10 @@
-space("kakuritsu?", {status: :provisional})
+space(
+  "kakuritsu?",
+  {
+    status: :provisional,
+    gloss: "probability: distributions, sampling, seeded random streams and Bayesian update"
+  }
+)
 
 verb(
   "kakuritsu?",

@@ -1,4 +1,10 @@
-space("genbo?", {status: :provisional})
+space(
+  "genbo?",
+  {
+    status: :provisional,
+    gloss: "the content-addressed object store: put, chunk, sync and diff objects and trees"
+  }
+)
 
 verb(
   "genbo?",

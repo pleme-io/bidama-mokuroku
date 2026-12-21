@@ -1,4 +1,10 @@
-space("kenshutsu?", {status: :provisional})
+space(
+  "kenshutsu?",
+  {
+    status: :provisional,
+    gloss: "static code analysis: call graphs, lint findings, duplicates and complexity of source; not object or sensor detection"
+  }
+)
 
 verb(
   "kenshutsu?",

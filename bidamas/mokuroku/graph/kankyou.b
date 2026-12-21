@@ -1,4 +1,7 @@
-space("kankyou", {status: :ratified})
+space(
+  "kankyou",
+  {status: :ratified, gloss: "environment variables of the process"}
+)
 
 verb(
   "kankyou",

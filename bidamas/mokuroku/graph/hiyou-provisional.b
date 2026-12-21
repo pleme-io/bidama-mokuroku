@@ -1,4 +1,10 @@
-space("hiyou?", {status: :provisional})
+space(
+  "hiyou?",
+  {
+    status: :provisional,
+    gloss: "cloud cost (FinOps): spend by owner and scope, budgets, cost tags and forecasts"
+  }
+)
 
 verb(
   "hiyou?",

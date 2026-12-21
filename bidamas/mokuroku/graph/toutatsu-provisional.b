@@ -1,4 +1,10 @@
-space("toutatsu?", {status: :provisional})
+space(
+  "toutatsu?",
+  {
+    status: :provisional,
+    gloss: "remote access and provisioning: SSH sessions and certificates, file transfer, DNS and instances"
+  }
+)
 
 verb(
   "toutatsu?",

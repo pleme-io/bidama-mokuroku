@@ -1,4 +1,10 @@
-space("tsuuchi", {status: :ratified})
+space(
+  "tsuuchi",
+  {
+    status: :ratified,
+    gloss: "notifications: deliver by email, SMS, push or webhook; build and parse messages"
+  }
+)
 
 verb(
   "tsuuchi",

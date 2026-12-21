@@ -1,4 +1,10 @@
-space("core", {status: :ratified})
+space(
+  "core",
+  {
+    status: :ratified,
+    gloss: "the generic verbs every resource shares: create, read, delete, copy, diff and check"
+  }
+)
 
 verb(
   "core",

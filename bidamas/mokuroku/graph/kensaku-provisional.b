@@ -1,4 +1,10 @@
-space("kensaku?", {status: :provisional})
+space(
+  "kensaku?",
+  {
+    status: :provisional,
+    gloss: "retrieval: chunk documents, expand queries, and rank, cite and explain hits; the index itself is sakuin"
+  }
+)
 
 verb(
   "kensaku?",

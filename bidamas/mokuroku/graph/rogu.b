@@ -1,4 +1,10 @@
-space("rogu", {status: :ratified})
+space(
+  "rogu",
+  {
+    status: :ratified,
+    gloss: "logs: parse, render, redact, dedupe and query log lines"
+  }
+)
 
 verb(
   "rogu",

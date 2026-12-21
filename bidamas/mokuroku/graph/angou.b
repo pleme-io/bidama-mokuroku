@@ -1,4 +1,10 @@
-space("angou", {status: :ratified})
+space(
+  "angou",
+  {
+    status: :ratified,
+    gloss: "classical ciphers and modular arithmetic: caesar, vigenere, gcd, inverses; not key cryptography (fuuin)"
+  }
+)
 
 verb(
   "angou",

@@ -1,4 +1,10 @@
-space("kyoukyuu?", {status: :provisional})
+space(
+  "kyoukyuu?",
+  {
+    status: :provisional,
+    gloss: "supply-chain security: signatures, attestations, advisories and admission gates for artifacts"
+  }
+)
 
 verb(
   "kyoukyuu?",

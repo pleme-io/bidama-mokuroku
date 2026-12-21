@@ -1,4 +1,10 @@
-space("rekishi?", {status: :provisional})
+space(
+  "rekishi?",
+  {
+    status: :provisional,
+    gloss: "version-control history: commits, ancestry, blame, bisect and refs"
+  }
+)
 
 verb(
   "rekishi?",

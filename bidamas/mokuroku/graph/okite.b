@@ -1,4 +1,10 @@
-space("okite", {status: :ratified})
+space(
+  "okite",
+  {
+    status: :ratified,
+    gloss: "property-based testing: laws over seeded generated values, with shrinking"
+  }
+)
 
 verb(
   "okite",

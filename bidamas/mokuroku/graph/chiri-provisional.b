@@ -1,4 +1,10 @@
-space("chiri?", {status: :provisional})
+space(
+  "chiri?",
+  {
+    status: :provisional,
+    gloss: "geodesy on the earth: distances, bearings, areas and cells (geohash, H3, S2) of lat/lon points"
+  }
+)
 
 verb(
   "chiri?",

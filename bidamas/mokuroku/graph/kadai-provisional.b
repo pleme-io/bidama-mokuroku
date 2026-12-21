@@ -1,4 +1,10 @@
-space("kadai?", {status: :provisional})
+space(
+  "kadai?",
+  {
+    status: :provisional,
+    gloss: "issue tracking: open, assign, note, dedupe and close issues"
+  }
+)
 
 verb(
   "kadai?",

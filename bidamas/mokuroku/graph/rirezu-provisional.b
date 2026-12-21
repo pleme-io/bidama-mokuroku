@@ -1,4 +1,10 @@
-space("rirezu?", {status: :provisional})
+space(
+  "rirezu?",
+  {
+    status: :provisional,
+    gloss: "releases: bump, tag, build reproducibly, write the changelog and canary a release"
+  }
+)
 
 verb(
   "rirezu?",

@@ -1,4 +1,10 @@
-space("paipurain?", {status: :provisional})
+space(
+  "paipurain?",
+  {
+    status: :provisional,
+    gloss: "CI/CD pipelines: stages, jobs, runs, artifacts and held gates; not data or ML pipelines"
+  }
+)
 
 verb(
   "paipurain?",

@@ -1,4 +1,10 @@
-space("settei", {status: :ratified})
+space(
+  "settei",
+  {
+    status: :ratified,
+    gloss: "tiered settings: read, write, diff and trace the source of setting values"
+  }
+)
 
 verb(
   "settei",

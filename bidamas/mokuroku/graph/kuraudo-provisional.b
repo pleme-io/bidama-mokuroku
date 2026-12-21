@@ -1,4 +1,10 @@
-space("kuraudo?", {status: :provisional})
+space(
+  "kuraudo?",
+  {
+    status: :provisional,
+    gloss: "cloud resources: get, list, search and audit resources of a cloud provider"
+  }
+)
 
 verb(
   "kuraudo?",

@@ -1,4 +1,10 @@
-space("heikou", {status: :ratified})
+space(
+  "heikou",
+  {
+    status: :ratified,
+    gloss: "concurrency: run tasks in parallel, race, batch, cancel and bound them by deadlines"
+  }
+)
 
 verb(
   "heikou",

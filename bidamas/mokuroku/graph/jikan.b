@@ -1,4 +1,10 @@
-space("jikan", {status: :ratified})
+space(
+  "jikan",
+  {
+    status: :ratified,
+    gloss: "time instants and durations: add, compare, measure and read calendar parts"
+  }
+)
 
 verb(
   "jikan",

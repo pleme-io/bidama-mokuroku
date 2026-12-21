@@ -1,4 +1,10 @@
-space("deeta", {status: :ratified})
+space(
+  "deeta",
+  {
+    status: :ratified,
+    gloss: "data documents in any format: parse, render, convert, canonicalize, hash and diff"
+  }
+)
 
 verb(
   "deeta",

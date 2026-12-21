@@ -1,4 +1,10 @@
-space("tegata", {status: :ratified})
+space(
+  "tegata",
+  {
+    status: :ratified,
+    gloss: "tokens and credentials: API keys, OAuth and OIDC tokens, SAML assertions, narrowing restrictions"
+  }
+)
 
 verb(
   "tegata",

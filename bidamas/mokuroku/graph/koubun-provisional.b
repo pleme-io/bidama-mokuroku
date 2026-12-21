@@ -1,4 +1,10 @@
-space("koubun?", {status: :provisional})
+space(
+  "koubun?",
+  {
+    status: :provisional,
+    gloss: "syntax trees: parse into trees, walk, diff and incrementally reparse them"
+  }
+)
 
 verb(
   "koubun?",

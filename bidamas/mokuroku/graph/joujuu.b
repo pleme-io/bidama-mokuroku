@@ -1,4 +1,10 @@
-space("joujuu", {status: :ratified})
+space(
+  "joujuu",
+  {
+    status: :ratified,
+    gloss: "resident services (daemons): state, enablement, limits and restart impact of units"
+  }
+)
 
 verb(
   "joujuu",

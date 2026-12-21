@@ -1,4 +1,10 @@
-space("ronri", {status: :ratified})
+space(
+  "ronri",
+  {
+    status: :ratified,
+    gloss: "propositional logic: predicates, satisfiability and truth tables"
+  }
+)
 
 verb(
   "ronri",

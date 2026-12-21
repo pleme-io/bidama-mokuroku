@@ -1,4 +1,10 @@
-space("puran?", {status: :provisional})
+space(
+  "puran?",
+  {
+    status: :provisional,
+    gloss: "work planning: estimates, capacity, burndown, critical path and finish forecasts"
+  }
+)
 
 verb(
   "puran?",

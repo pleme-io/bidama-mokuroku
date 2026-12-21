@@ -1,4 +1,10 @@
-space("shomei", {status: :ratified})
+space(
+  "shomei",
+  {
+    status: :ratified,
+    gloss: "signatures and proofs: digests, content ids, merkle proofs, batch verification and KDFs"
+  }
+)
 
 verb(
   "shomei",

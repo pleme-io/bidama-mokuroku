@@ -1,4 +1,10 @@
-space("kiwari", {status: :ratified})
+space(
+  "kiwari",
+  {
+    status: :ratified,
+    gloss: "grammar checks: ambiguity, unused rules and missing closers"
+  }
+)
 
 verb(
   "kiwari",

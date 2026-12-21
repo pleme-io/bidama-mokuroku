@@ -1,4 +1,10 @@
-space("sokketto?", {status: :provisional})
+space(
+  "sokketto?",
+  {
+    status: :provisional,
+    gloss: "network sockets: TCP, UDP, Unix and TLS connections, listeners and multicast"
+  }
+)
 
 verb(
   "sokketto?",

@@ -1,4 +1,10 @@
-space("kakikae?", {status: :provisional})
+space(
+  "kakikae?",
+  {
+    status: :provisional,
+    gloss: "code refactoring: rename, move, extract and inline definitions as proven edits"
+  }
+)
 
 verb(
   "kakikae?",

@@ -1,4 +1,10 @@
-space("burauza", {status: :ratified})
+space(
+  "burauza",
+  {
+    status: :ratified,
+    gloss: "the browser host: render, patch and fetch inside a web page; install a PWA"
+  }
+)
 
 verb(
   "burauza",

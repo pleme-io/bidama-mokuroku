@@ -1,4 +1,10 @@
-space("youryou?", {status: :provisional})
+space(
+  "youryou?",
+  {
+    status: :provisional,
+    gloss: "capacity: utilization bands, limits, write gates, demand forecasts and load tests"
+  }
+)
 
 verb(
   "youryou?",

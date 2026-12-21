@@ -1,4 +1,10 @@
-space("ongaku", {status: :ratified})
+space(
+  "ongaku",
+  {
+    status: :ratified,
+    gloss: "music theory: notes, scales, chords, keys and scores as MIDI or audio"
+  }
+)
 
 verb(
   "ongaku",

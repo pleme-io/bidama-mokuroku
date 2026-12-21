@@ -1,4 +1,10 @@
-space("furagu?", {status: :provisional})
+space(
+  "furagu?",
+  {
+    status: :provisional,
+    gloss: "feature flags: rules, evaluation per context, rollout share and a kill switch"
+  }
+)
 
 verb(
   "furagu?",

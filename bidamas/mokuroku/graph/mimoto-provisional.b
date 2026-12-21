@@ -1,4 +1,10 @@
-space("mimoto?", {status: :provisional})
+space(
+  "mimoto?",
+  {
+    status: :provisional,
+    gloss: "X.509 certificates: inspect, verify chains, pin keys, check expiry and issue as a CA"
+  }
+)
 
 verb(
   "mimoto?",

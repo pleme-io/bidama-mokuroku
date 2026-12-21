@@ -1,4 +1,10 @@
-space("gitto", {status: :ratified})
+space(
+  "gitto",
+  {
+    status: :ratified,
+    gloss: "git repositories: clone, commit, blame, bisect and compare refs"
+  }
+)
 
 verb(
   "gitto",

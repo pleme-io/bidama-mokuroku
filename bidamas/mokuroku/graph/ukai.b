@@ -1,4 +1,10 @@
-space("ukai", {status: :ratified})
+space(
+  "ukai",
+  {
+    status: :ratified,
+    gloss: "network routes: plan and install routes, the same plan twice changing nothing"
+  }
+)
 
 verb(
   "ukai",

@@ -1,4 +1,10 @@
-space("kyoujin?", {status: :provisional})
+space(
+  "kyoujin?",
+  {
+    status: :provisional,
+    gloss: "resilience: circuit breakers, token buckets, bulkheads and graceful drain"
+  }
+)
 
 verb(
   "kyoujin?",

@@ -1,4 +1,10 @@
-space("nisshi", {status: :ratified})
+space(
+  "nisshi",
+  {
+    status: :ratified,
+    gloss: "event logs (journals): append events, replay state, record audit trails and consumer positions"
+  }
+)
 
 verb(
   "nisshi",

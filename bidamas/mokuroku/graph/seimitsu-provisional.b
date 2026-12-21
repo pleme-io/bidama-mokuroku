@@ -1,4 +1,10 @@
-space("seimitsu?", {status: :provisional})
+space(
+  "seimitsu?",
+  {
+    status: :provisional,
+    gloss: "exact numbers: big integers, decimals and fractions"
+  }
+)
 
 verb(
   "seimitsu?",

@@ -1,4 +1,10 @@
-space("ugoki?", {status: :provisional})
+space(
+  "ugoki?",
+  {
+    status: :provisional,
+    gloss: "animation: motions on a frame clock, sampling, grouping and timing budgets"
+  }
+)
 
 verb(
   "ugoki?",

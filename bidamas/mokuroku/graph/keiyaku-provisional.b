@@ -1,4 +1,10 @@
-space("keiyaku?", {status: :provisional})
+space(
+  "keiyaku?",
+  {
+    status: :provisional,
+    gloss: "API contracts: specs, schema validation, binding to endpoints and invoking operations"
+  }
+)
 
 verb(
   "keiyaku?",

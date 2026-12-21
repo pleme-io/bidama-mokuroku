@@ -1,4 +1,10 @@
-space("sukiima?", {status: :provisional})
+space(
+  "sukiima?",
+  {
+    status: :provisional,
+    gloss: "data schemas: validate, coerce, default, describe and compare schemas and versions"
+  }
+)
 
 verb(
   "sukiima?",

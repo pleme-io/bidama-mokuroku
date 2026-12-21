@@ -1,4 +1,10 @@
-space("sakuin", {status: :ratified})
+space(
+  "sakuin",
+  {
+    status: :ratified,
+    gloss: "search indexes: tokenize, index, commit and query documents by text or vector"
+  }
+)
 
 verb(
   "sakuin",

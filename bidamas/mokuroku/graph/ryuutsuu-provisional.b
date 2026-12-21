@@ -1,4 +1,10 @@
-space("ryuutsuu?", {status: :provisional})
+space(
+  "ryuutsuu?",
+  {
+    status: :provisional,
+    gloss: "software distribution: fetch, install, list and mirror released programs over channels"
+  }
+)
 
 verb(
   "ryuutsuu?",

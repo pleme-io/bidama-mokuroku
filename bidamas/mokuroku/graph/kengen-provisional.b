@@ -1,4 +1,10 @@
-space("kengen?", {status: :provisional})
+space(
+  "kengen?",
+  {
+    status: :provisional,
+    gloss: "authorization: roles, relations, policies and delegation deciding who may do what"
+  }
+)
 
 verb(
   "kengen?",

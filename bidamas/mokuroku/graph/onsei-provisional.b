@@ -1,4 +1,10 @@
-space("onsei?", {status: :provisional})
+space(
+  "onsei?",
+  {
+    status: :provisional,
+    gloss: "audio clips: decode, encode, cut, join and change the gain of sound; not speech recognition"
+  }
+)
 
 verb(
   "onsei?",

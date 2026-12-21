@@ -1,4 +1,10 @@
-space("junjo", {status: :ratified})
+space(
+  "junjo",
+  {
+    status: :ratified,
+    gloss: "ordering of lists: order checks, binary search and the top n"
+  }
+)
 
 verb(
   "junjo",

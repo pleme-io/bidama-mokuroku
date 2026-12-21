@@ -1,4 +1,10 @@
-space("kinji", {status: :ratified})
+space(
+  "kinji",
+  {
+    status: :ratified,
+    gloss: "numerical methods: roots, minima, integrals, interpolation and ODE steps"
+  }
+)
 
 verb(
   "kinji",

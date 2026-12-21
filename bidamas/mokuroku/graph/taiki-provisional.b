@@ -1,4 +1,10 @@
-space("taiki?", {status: :provisional})
+space(
+  "taiki?",
+  {
+    status: :provisional,
+    gloss: "work queues: enqueue, lease, ack, retry and dead-letter messages"
+  }
+)
 
 verb(
   "taiki?",

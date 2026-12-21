@@ -1,4 +1,10 @@
-space("kazu", {status: :ratified})
+space(
+  "kazu",
+  {
+    status: :ratified,
+    gloss: "numbers: arithmetic, rounding, trigonometry and unit-checked quantities"
+  }
+)
 
 verb(
   "kazu",

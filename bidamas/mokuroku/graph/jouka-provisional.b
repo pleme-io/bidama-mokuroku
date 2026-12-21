@@ -1,4 +1,10 @@
-space("jouka?", {status: :provisional})
+space(
+  "jouka?",
+  {
+    status: :provisional,
+    gloss: "input sanitizing: normalize, bound and escape untrusted input; path and homoglyph checks"
+  }
+)
 
 verb(
   "jouka?",

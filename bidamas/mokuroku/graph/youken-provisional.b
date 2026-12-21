@@ -1,4 +1,10 @@
-space("youken?", {status: :provisional})
+space(
+  "youken?",
+  {
+    status: :provisional,
+    gloss: "requirements: declare needs with acceptance criteria; trace evidence and impact"
+  }
+)
 
 verb(
   "youken?",

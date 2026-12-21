@@ -1,4 +1,10 @@
-space("haibi", {status: :ratified})
+space(
+  "haibi",
+  {
+    status: :ratified,
+    gloss: "Helm delivery from a service spec: chart, values, schema and the rules a row must keep"
+  }
+)
 
 verb(
   "haibi",

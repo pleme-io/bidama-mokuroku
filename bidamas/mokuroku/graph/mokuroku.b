@@ -1,4 +1,10 @@
-space("mokuroku", {status: :ratified})
+space(
+  "mokuroku",
+  {
+    status: :ratified,
+    gloss: "the bidama catalogue: packages and definitions, collisions, coverage and the verb graph"
+  }
+)
 
 verb(
   "mokuroku",

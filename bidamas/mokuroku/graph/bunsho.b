@@ -1,4 +1,10 @@
-space("bunsho", {status: :ratified})
+space(
+  "bunsho",
+  {
+    status: :ratified,
+    gloss: "documents: convert, template, diff, query and lint structured documents and decks"
+  }
+)
 
 verb(
   "bunsho",

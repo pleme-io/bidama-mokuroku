@@ -1,4 +1,10 @@
-space("tesuto?", {status: :provisional})
+space(
+  "tesuto?",
+  {
+    status: :provisional,
+    gloss: "test suites: declare tests, assertions, spies, contract tests and selection by change"
+  }
+)
 
 verb(
   "tesuto?",

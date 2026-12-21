@@ -1,4 +1,10 @@
-space("bunmyaku?", {status: :provisional})
+space(
+  "bunmyaku?",
+  {
+    status: :provisional,
+    gloss: "language-server context: completions, definitions, hovers and diagnostics at a source position"
+  }
+)
 
 verb(
   "bunmyaku?",

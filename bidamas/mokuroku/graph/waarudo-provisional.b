@@ -1,4 +1,10 @@
-space("waarudo?", {status: :provisional})
+space(
+  "waarudo?",
+  {
+    status: :provisional,
+    gloss: "the ECS game world: entities, systems, bodies and fixed time steps; not a spatial or physical world model"
+  }
+)
 
 verb(
   "waarudo?",

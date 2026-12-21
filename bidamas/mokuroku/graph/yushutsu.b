@@ -1,4 +1,10 @@
-space("yushutsu", {status: :ratified})
+space(
+  "yushutsu",
+  {
+    status: :ratified,
+    gloss: "package exports: what a hosted package tells arnes it serves"
+  }
+)
 
 verb(
   "yushutsu",

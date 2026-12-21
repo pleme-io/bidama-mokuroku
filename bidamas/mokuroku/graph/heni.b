@@ -1,4 +1,10 @@
-space("heni", {status: :ratified})
+space(
+  "heni",
+  {
+    status: :ratified,
+    gloss: "mutation testing: apply one mutation to source text so a test suite can be judged by it"
+  }
+)
 
 verb(
   "heni",

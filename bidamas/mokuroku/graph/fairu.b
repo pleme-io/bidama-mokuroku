@@ -1,4 +1,10 @@
-space("fairu", {status: :ratified})
+space(
+  "fairu",
+  {
+    status: :ratified,
+    gloss: "the filesystem: read, write, copy, remove and inspect files, paths and directories"
+  }
+)
 
 verb(
   "fairu",

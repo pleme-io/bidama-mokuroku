@@ -1,4 +1,10 @@
-space("kiban", {status: :ratified})
+space(
+  "kiban",
+  {
+    status: :ratified,
+    gloss: "board specs: memory regions and devices with their base addresses"
+  }
+)
 
 verb(
   "kiban",

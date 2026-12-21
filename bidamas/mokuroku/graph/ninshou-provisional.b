@@ -1,4 +1,10 @@
-space("ninshou?", {status: :provisional})
+space(
+  "ninshou?",
+  {
+    status: :provisional,
+    gloss: "authentication: sessions, challenges, one-time codes, recovery codes and proving identity"
+  }
+)
 
 verb(
   "ninshou?",

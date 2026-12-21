@@ -1,4 +1,10 @@
-space("dairi?", {status: :provisional})
+space(
+  "dairi?",
+  {
+    status: :provisional,
+    gloss: "LLM agents: declare an agent, run its turn loop, call tools, budget and approve effects"
+  }
+)
 
 verb(
   "dairi?",

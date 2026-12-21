@@ -1,4 +1,10 @@
-space("kikagaku", {status: :ratified})
+space(
+  "kikagaku",
+  {
+    status: :ratified,
+    gloss: "plane geometry: areas, angles, boxes, containment and nearest points of shapes"
+  }
+)
 
 verb(
   "kikagaku",

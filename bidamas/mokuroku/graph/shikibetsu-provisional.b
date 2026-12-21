@@ -1,4 +1,10 @@
-space("shikibetsu?", {status: :provisional})
+space(
+  "shikibetsu?",
+  {
+    status: :provisional,
+    gloss: "identifiers: mint, parse, order and encode ids (uuid, ulid, nanoid); not recognition of objects"
+  }
+)
 
 verb(
   "shikibetsu?",

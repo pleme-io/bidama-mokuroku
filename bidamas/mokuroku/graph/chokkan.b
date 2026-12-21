@@ -1,4 +1,10 @@
-space("chokkan", {status: :ratified})
+space(
+  "chokkan",
+  {
+    status: :ratified,
+    gloss: "System One judgment: typed questions (a choice or a score) in, calibrated answers out; not perception"
+  }
+)
 
 verb(
   "chokkan",

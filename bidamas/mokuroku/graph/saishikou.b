@@ -1,4 +1,10 @@
-space("saishikou", {status: :ratified})
+space(
+  "saishikou",
+  {
+    status: :ratified,
+    gloss: "retrying a step that can fail for a moment, under a policy"
+  }
+)
 
 verb(
   "saishikou",
