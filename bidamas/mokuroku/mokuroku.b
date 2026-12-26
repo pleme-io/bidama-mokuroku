@@ -4381,6 +4381,11 @@ test "g11-untested is a kind the baseline measures"
     [2, 1]
 end
 
+@doc """
+gl_graph: The three-file graph the gloss tests read: one space with a gloss, one without, one provisional.
+
+    gl_graph.nil? #=> false
+"""
 def gl_graph()
   graph_assemble(
     [

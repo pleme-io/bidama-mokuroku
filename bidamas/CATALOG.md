@@ -12,7 +12,7 @@ Computed from each package's files and its `Bluefile.lock`, never claimed; `gen/
 
 | package | docs | tests | reach | heni | conformance | model-eval |
 |---|---|---|---|---|---|---|
-| [`mokuroku`](#mokuroku) | 75/215 | 76 | — | — | 3/3 | — |
+| [`mokuroku`](#mokuroku) | 76/215 | 76 | — | — | 3/3 | — |
 
 ## mokuroku
 
@@ -235,7 +235,7 @@ mokuroku (目録): the catalogue of what every bidama on a BLUE_PATH provides.
 | `mokuroku::ut_package(name, body)` |  |  |  |  |
 | `mokuroku::ut_corpus` |  |  |  |  |
 | `mokuroku::ut_graph` |  |  |  |  |
-| `mokuroku::gl_graph` |  |  |  |  |
+| `mokuroku::gl_graph` |  |  |  | gl_graph: The three-file graph the gloss tests read: one space with a gloss, one without, one provisional. |
 | `mokuroku::ut_prefixed` |  |  |  |  |
 
 ## Names several bidamas define
