@@ -1,20 +1,20 @@
 space(
-  "kyoujin?",
+  "kyoujin",
   {
-    status: :provisional,
+    status: :ratified,
     gloss: "resilience: circuit breakers, token buckets, bulkheads and graceful drain"
   }
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "admit",
   {
     kind: :effect,
     shape: "admit(bucket, key, n) -> Bool",
     laterals: ["ratelimit"],
     fleet: "samba",
-    today: "absent",
+    today: "partial:kyoujin",
     meaning: "Take n tokens now if present; never waits.",
     wave: 1,
     origin: "C"
@@ -22,7 +22,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "breaker",
   {
     kind: :decl,
@@ -37,7 +37,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "bucket",
   {
     kind: :decl,
@@ -52,7 +52,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "bulkhead",
   {
     kind: :decl,
@@ -67,7 +67,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "drain",
   {
     kind: :effect,
@@ -82,7 +82,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "enter",
   {
     kind: :effect,
@@ -98,7 +98,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "hedge",
   {
     kind: :effect,
@@ -113,7 +113,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "inject",
   {
     kind: :decl,
@@ -128,7 +128,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "key",
   {
     kind: :pure,
@@ -143,14 +143,14 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "limiter",
   {
     kind: :decl,
     shape: "limiter(count, duration) -> limiter",
     laterals: ["ratelimit"],
     fleet: "pleme-middleware-rate-limit",
-    today: "absent",
+    today: "exists:kyoujin",
     meaning: "Declare a sliding-window quota.",
     wave: 2,
     origin: "C"
@@ -158,7 +158,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "once",
   {
     kind: :effect,
@@ -173,7 +173,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "pressure",
   {
     kind: :effect,
@@ -188,7 +188,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "probe",
   {
     kind: :effect,
@@ -203,7 +203,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "protect",
   {
     kind: :effect,
@@ -218,14 +218,14 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "quota",
   {
     kind: :effect,
     shape: "quota(limiter, key) -> record",
     laterals: ["ratelimit"],
     fleet: nil,
-    today: "absent",
+    today: "exists:kyoujin",
     meaning: "Remaining, limit and reset time for a key.",
     wave: 2,
     origin: "C"
@@ -233,7 +233,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "ready?",
   {
     kind: :effect,
@@ -248,7 +248,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "reset",
   {
     kind: :effect,
@@ -263,7 +263,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "seen?",
   {
     kind: :effect,
@@ -278,7 +278,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "shed",
   {
     kind: :pure,
@@ -293,7 +293,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "slow",
   {
     kind: :effect,
@@ -308,7 +308,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "state",
   {
     kind: :effect,
@@ -323,7 +323,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "take",
   {
     kind: :effect,
@@ -339,7 +339,7 @@ verb(
 )
 
 verb(
-  "kyoujin?",
+  "kyoujin",
   "trip",
   {
     kind: :effect,

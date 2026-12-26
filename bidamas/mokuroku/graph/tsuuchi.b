@@ -14,7 +14,7 @@ verb(
     shape: "channel(kind, config) -> channel",
     laterals: %w[capability config],
     fleet: nil,
-    today: "absent",
+    today: "exists:tsuuchi",
     meaning: "Declare how one delivery kind is reached.",
     wave: 1,
     origin: "C"
@@ -29,7 +29,7 @@ verb(
     shape: "compose(parts) -> message",
     laterals: ["validate"],
     fleet: nil,
-    today: "absent",
+    today: "exists:tsuuchi",
     meaning: "Build a MIME or payload message from parts.",
     wave: 2,
     origin: "C"
@@ -44,7 +44,7 @@ verb(
     shape: "parse(text, :email) -> message",
     laterals: ["error"],
     fleet: nil,
-    today: "absent",
+    today: "partial:tsuuchi",
     meaning: "Read a raw email into headers, body and parts.",
     wave: 3,
     origin: "C"
@@ -196,7 +196,7 @@ verb(
     shape: "validate(address, kind) -> address",
     laterals: %w[error validate],
     fleet: nil,
-    today: "absent",
+    today: "exists:tsuuchi",
     meaning: "Check an email or phone number's form.",
     wave: 2,
     origin: "C"

@@ -1,20 +1,20 @@
 space(
-  "ninshou?",
+  "ninshou",
   {
-    status: :provisional,
+    status: :ratified,
     gloss: "authentication: sessions, challenges, one-time codes, recovery codes and proving identity"
   }
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "alive?",
   {
     kind: :pure,
     shape: "alive?(session, now) -> Bool",
     laterals: ["time"],
     fleet: "pleme-auth-sessions",
-    today: "absent",
+    today: "exists:ninshou",
     meaning: "session is inside both lifetimes",
     wave: 2,
     origin: "D"
@@ -22,7 +22,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "answer?",
   {
     kind: :effect,
@@ -37,14 +37,14 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "backup_codes",
   {
     kind: :effect,
     shape: "backup_codes(count) -> [text]",
     laterals: ["capability"],
     fleet: "pleme-auth-mfa",
-    today: "absent",
+    today: "partial:ninshou",
     meaning: "single-use recovery codes, shown once",
     wave: 1,
     origin: "D"
@@ -52,14 +52,14 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "caller",
   {
     kind: :pure,
     shape: "caller(request, opts) -> identity or nil",
     laterals: ["validate"],
     fleet: "pleme-auth-sdk",
-    today: "absent",
+    today: "exists:ninshou",
     meaning: "the identity a request proves, from session, token or cert",
     wave: 2,
     origin: "D"
@@ -67,7 +67,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "challenge",
   {
     kind: :effect,
@@ -82,7 +82,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "code",
   {
     kind: :pure,
@@ -97,7 +97,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "code_valid?",
   {
     kind: :pure,
@@ -112,7 +112,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "flaws",
   {
     kind: :pure,
@@ -127,7 +127,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "forgive",
   {
     kind: :effect,
@@ -142,14 +142,14 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "fresh?",
   {
     kind: :pure,
     shape: "fresh?(session, within, now) -> Bool",
     laterals: ["time"],
     fleet: nil,
-    today: "absent",
+    today: "exists:ninshou",
     meaning: "identity proved itself recently enough for a risky act",
     wave: 3,
     origin: "D",
@@ -158,7 +158,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "locked?",
   {
     kind: :pure,
@@ -173,7 +173,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "matches?",
   {
     kind: :pure,
@@ -188,14 +188,14 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "passkey_accept",
   {
     kind: :pure,
     shape: "passkey_accept(request, response) -> credential",
     laterals: %w[error validate],
     fleet: "namimado",
-    today: "absent",
+    today: "exists:ninshou",
     meaning: "check an enrolment response and keep the new credential",
     wave: 3,
     origin: "D"
@@ -203,14 +203,14 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "passkey_ask",
   {
     kind: :effect,
     shape: "passkey_ask(kind, opts) -> request",
     laterals: %w[capability time],
     fleet: "namimado",
-    today: "absent",
+    today: "exists:ninshou",
     meaning: "WebAuthn creation or assertion request with a fresh challenge",
     wave: 3,
     origin: "D"
@@ -218,14 +218,14 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "passkey_verify",
   {
     kind: :pure,
     shape: "passkey_verify(request, response, credential) -> credential",
     laterals: %w[error validate],
     fleet: "namimado",
-    today: "absent",
+    today: "exists:ninshou",
     meaning: "check a sign-in; raises :cloned when the counter goes back",
     wave: 3,
     origin: "D"
@@ -233,7 +233,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "protect",
   {
     kind: :effect,
@@ -249,7 +249,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "renew",
   {
     kind: :effect,
@@ -264,7 +264,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "sign_in",
   {
     kind: :effect,
@@ -279,7 +279,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "spend",
   {
     kind: :pure,
@@ -294,7 +294,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "stale?",
   {
     kind: :pure,
@@ -309,14 +309,14 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "start",
   {
     kind: :effect,
     shape: "start(identity, opts) -> session",
     laterals: %w[capability log time],
     fleet: "pleme-auth-sessions",
-    today: "absent",
+    today: "exists:ninshou",
     meaning: "start a session with idle and absolute lifetimes",
     wave: 2,
     origin: "D"
@@ -324,7 +324,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "stop",
   {
     kind: :effect,
@@ -339,7 +339,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "strike",
   {
     kind: :effect,
@@ -354,7 +354,7 @@ verb(
 )
 
 verb(
-  "ninshou?",
+  "ninshou",
   "touch",
   {
     kind: :effect,
