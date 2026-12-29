@@ -38,6 +38,8 @@ optional slots legacy prefix, directory and reach after them, and an entry is
 
 use("deeta", [:get_or])
 
+use("gurafu", %i[graph has_edge? scc])
+
 use("hadome", %i[failures measurement parse render shrunk])
 
 use("junjo", [:sort_by])
@@ -2230,72 +2232,16 @@ def needs_edges(g)
   filter((e) -> member?(e[:rel], %w[composes requires]), g[:edges])
 end
 
-def adjacency(edges)
-  reduce(
-    (acc, e) -> assoc(acc, e[:from], push(get_or(acc, e[:from], []), e[:to])),
-    {},
-    edges
-  )
-end
-
-def peeled(live, edges)
-  kept = filter(
-    (e) -> get(live, e[:from]) == true and get(live, e[:to]) == true,
-    edges
-  )
-  heads = reduce((acc, e) -> assoc(acc, e[:from], true), {}, kept)
-  tails = reduce((acc, e) -> assoc(acc, e[:to], true), {}, kept)
-  next_live = reduce(
-    fn(acc, k)
-      if get(heads, k) == true and get(tails, k) == true
-        assoc(acc, k, true)
-      else
-        acc
-      end
-    end,
-    {},
-    map(first, map_entries(live))
-  )
-  if size(map_entries(next_live)) == size(map_entries(live))
-    live
-  else
-    peeled(next_live, kept)
-  end
-end
-
-def reaches(adj, live, frontier, seen)
-  if is_empty(frontier)
-    seen
-  else
-    nexts = distinct(
-      filter(
-        (t) -> get(live, t) == true and get(seen, t) != true,
-        flat_map(frontier, (f) -> get_or(adj, f, []))
-      )
-    )
-    reaches(
-      adj,
-      live,
-      nexts,
-      reduce((acc, t) -> assoc(acc, t, true), seen, nexts)
-    )
-  end
-end
-
 def finds_cycle(g)
-  edges = needs_edges(g)
-  nodes = reduce(
-    (acc, e) -> assoc(assoc(acc, e[:from], true), e[:to], true),
-    {},
-    edges
+  needs = graph(map((e) -> [e[:from], e[:to]], needs_edges(g)), {})
+  round = filter(
+    (part) -> size(part) > 1 or has_edge?(needs, first(part), first(part)),
+    scc(needs)
   )
-  live = peeled(nodes, edges)
-  adj = adjacency(filter((e) -> get(live, e[:from]) == true, edges))
-  on_cycle = filter(
-    (k) -> get(reaches(adj, live, get_or(adj, k, []), {}), k) == true,
-    sort_keyed((k) -> k, map(first, map_entries(live)))
+  map(
+    (k) -> finding("g4-cycle", node_space(k), k),
+    sort_keyed((k) -> k, flat_map(round, (part) -> part))
   )
-  map((k) -> finding("g4-cycle", node_space(k), k), on_cycle)
 end
 
 def finds_wave(g)

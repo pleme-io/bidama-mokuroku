@@ -113,6 +113,21 @@ verb(
 
 verb(
   "tesuto?",
+  "explore",
+  {
+    kind: :pure,
+    shape: "explore(machine, opts) -> outcome",
+    laterals: ["test"],
+    fleet: nil,
+    today: "exists:tesuto",
+    meaning: "every state a machine reaches, judged against its claims",
+    wave: 1,
+    origin: "F"
+  }
+)
+
+verb(
+  "tesuto?",
   "fake",
   {
     kind: :effect,
@@ -188,6 +203,21 @@ verb(
 
 verb(
   "tesuto?",
+  "linearizable",
+  {
+    kind: :pure,
+    shape: "linearizable(history, start, step) -> outcome",
+    laterals: ["test"],
+    fleet: nil,
+    today: "exists:tesuto",
+    meaning: "whether one order of a recorded history explains each answer",
+    wave: 1,
+    origin: "F"
+  }
+)
+
+verb(
+  "tesuto?",
   "list",
   {
     kind: :effect,
@@ -227,6 +257,21 @@ verb(
     today: "absent",
     meaning: "a JUnit or TAP report to a record",
     wave: 3,
+    origin: "F"
+  }
+)
+
+verb(
+  "tesuto?",
+  "prove",
+  {
+    kind: :pure,
+    shape: "prove(machine, opts) -> outcome",
+    laterals: ["test"],
+    fleet: nil,
+    today: "exists:tesuto",
+    meaning: "explore, raising the shortest trace unless every claim is proved",
+    wave: 1,
     origin: "F"
   }
 )
@@ -316,6 +361,21 @@ verb(
     today: "absent",
     meaning: "the i-th of n balanced groups of tests",
     wave: 2,
+    origin: "F"
+  }
+)
+
+verb(
+  "tesuto?",
+  "shrink",
+  {
+    kind: :pure,
+    shape: "shrink(value, property, opts) -> record",
+    laterals: ["test"],
+    fleet: nil,
+    today: "exists:tesuto",
+    meaning: "the simplest value that still breaks a property",
+    wave: 1,
     origin: "F"
   }
 )

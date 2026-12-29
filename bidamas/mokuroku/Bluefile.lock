@@ -7,6 +7,7 @@
     "version": "0.1.0",
     "needs": {
       "deeta": "^0.1.0",
+      "gurafu": "^0.1.0",
       "hadome": "^0.1.0",
       "junjo": "^0.1.0",
       "kiwari": "^0.1.0",

@@ -344,6 +344,21 @@ verb(
 
 verb(
   "gurafu",
+  "reach",
+  {
+    kind: :pure,
+    shape: "reach(seeds, step) -> [value]",
+    laterals: [],
+    fleet: nil,
+    today: "exists:gurafu",
+    meaning: "every value a step leads to from the seeds, nearest first",
+    wave: 1,
+    origin: "F"
+  }
+)
+
+verb(
+  "gurafu",
   "reachable",
   {
     kind: :pure,
@@ -436,7 +451,7 @@ verb(
     shape: "scc(graph) -> [set]",
     laterals: [],
     fleet: nil,
-    today: "absent",
+    today: "exists:gurafu",
     meaning: "strongly connected groups of a directed graph",
     wave: 3,
     origin: "A"
