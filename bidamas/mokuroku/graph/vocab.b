@@ -1634,6 +1634,21 @@ vocab(
 )
 
 vocab(
+  "explore",
+  {
+    subject: "machine",
+    args: %w[machine opts],
+    opts: true,
+    returns: "outcome",
+    raises: [],
+    kind: :pure,
+    meaning: "walk every state a machine reaches and judge its claims",
+    ref: nil,
+    status: :decided
+  }
+)
+
+vocab(
   "export",
   {
     subject: "store",
@@ -2609,6 +2624,21 @@ vocab(
 )
 
 vocab(
+  "linearizable",
+  {
+    subject: "history",
+    args: %w[history start step],
+    opts: false,
+    returns: "outcome",
+    raises: ["bad_history"],
+    kind: :pure,
+    meaning: "whether one order of a recorded history explains each answer",
+    ref: nil,
+    status: :decided
+  }
+)
+
+vocab(
   "link",
   {
     subject: "from",
@@ -3539,6 +3569,21 @@ vocab(
 )
 
 vocab(
+  "prove",
+  {
+    subject: "machine",
+    args: %w[machine opts],
+    opts: true,
+    returns: "outcome",
+    raises: ["unproved"],
+    kind: :pure,
+    meaning: "an assertion that every claim holds, or its shortest counterexample raised",
+    ref: nil,
+    status: :decided
+  }
+)
+
+vocab(
   "publish",
   {
     subject: "artifact",
@@ -3653,6 +3698,21 @@ vocab(
     raises: [],
     kind: :pure,
     meaning: "items ordered by a score",
+    ref: nil,
+    status: :decided
+  }
+)
+
+vocab(
+  "reach",
+  {
+    subject: "seeds",
+    args: %w[seeds step],
+    opts: false,
+    returns: "[value]",
+    raises: [],
+    kind: :pure,
+    meaning: "every value a step leads to from the seeds, nearest first",
     ref: nil,
     status: :decided
   }
@@ -4538,6 +4598,21 @@ vocab(
     raises: [],
     kind: :pure,
     meaning: "a shape moved by a vector",
+    ref: nil,
+    status: :decided
+  }
+)
+
+vocab(
+  "shrink",
+  {
+    subject: "value",
+    args: %w[value property opts],
+    opts: true,
+    returns: "record",
+    raises: [],
+    kind: :pure,
+    meaning: "the simplest value that still breaks a property",
     ref: nil,
     status: :decided
   }

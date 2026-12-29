@@ -534,7 +534,7 @@ edge(
   "REST paging and operation paging"
 )
 
-edge("tsuushin::wait", :pairs, "kyoujin?::ready?", "poll a readiness endpoint")
+edge("tsuushin::wait", :pairs, "kyoujin::ready?", "poll a readiness endpoint")
 
 edge(
   "tsuushin::negotiate",
@@ -597,7 +597,7 @@ edge(
 edge(
   "tsuushin::request",
   :requires,
-  "kyoujin?::bucket",
+  "kyoujin::bucket",
   "callers share an upstream budget"
 )
 

@@ -150,7 +150,7 @@ verb(
     shape: "limiter(count, duration) -> limiter",
     laterals: ["ratelimit"],
     fleet: "pleme-middleware-rate-limit",
-    today: "exists:kyoujin",
+    today: "outside:kyoujin",
     meaning: "Declare a sliding-window quota.",
     wave: 2,
     origin: "C"
@@ -225,7 +225,7 @@ verb(
     shape: "quota(limiter, key) -> record",
     laterals: ["ratelimit"],
     fleet: nil,
-    today: "exists:kyoujin",
+    today: "outside:kyoujin",
     meaning: "Remaining, limit and reset time for a key.",
     wave: 2,
     origin: "C"
@@ -354,145 +354,130 @@ verb(
 )
 
 edge(
-  "kyoujin?::enter",
+  "kyoujin::enter",
   :composes,
   "heikou::limit",
   "a bulkhead is a semaphore with a queue"
 )
 
-edge("kyoujin?::hedge", :composes, "heikou::race", "second try races the first")
-edge("kyoujin?::probe", :composes, "heikou::timeout", "a probe is bounded")
+edge("kyoujin::hedge", :composes, "heikou::race", "second try races the first")
+edge("kyoujin::probe", :composes, "heikou::timeout", "a probe is bounded")
 
 edge(
-  "kyoujin?::take",
+  "kyoujin::take",
   :composes,
-  "kyoujin?::admit",
+  "kyoujin::admit",
   "admit, else wait for refill"
 )
 
-edge("kyoujin?::ready?", :composes, "kyoujin?::probe", "all required probes")
+edge("kyoujin::ready?", :composes, "kyoujin::probe", "all required probes")
 
 edge(
-  "kyoujin?::limiter",
+  "kyoujin::limiter",
   :generalizes,
-  "kyoujin?::bucket",
+  "kyoujin::bucket",
   "a quota counted over a window"
 )
 
 edge(
-  "kyoujin?::protect",
+  "kyoujin::protect",
   :guards,
   "heikou::retry",
   "an open breaker ends retries"
 )
 
-edge("kyoujin?::key", :guards, "kyoujin?::once", "keys decide sameness")
+edge("kyoujin::key", :guards, "kyoujin::once", "keys decide sameness")
 
 edge(
-  "kyoujin?::slow",
+  "kyoujin::slow",
   :inverse,
-  "kyoujin?::drain",
+  "kyoujin::drain",
   "stop intake fully versus slow it"
 )
 
-edge("kyoujin?::trip", :inverse, "kyoujin?::reset", "force open, force closed")
+edge("kyoujin::trip", :inverse, "kyoujin::reset", "force open, force closed")
 
 edge(
-  "kyoujin?::drain",
+  "kyoujin::drain",
   :inverse,
-  "kyoujin?::slow",
+  "kyoujin::slow",
   "stop intake fully versus slow it"
 )
 
-edge("kyoujin?::reset", :inverse, "kyoujin?::trip", "force open, force closed")
+edge("kyoujin::reset", :inverse, "kyoujin::trip", "force open, force closed")
 
 edge(
-  "kyoujin?::breaker",
+  "kyoujin::breaker",
   :pairs,
   "chuukai?::eject",
   "breaker locally, eject at the edge"
 )
 
 edge(
-  "kyoujin?::admit",
+  "kyoujin::admit",
   :pairs,
   "chuukai?::route",
   "per-route limits at the edge"
 )
 
 edge(
-  "kyoujin?::drain",
+  "kyoujin::drain",
   :pairs,
   "heikou::cancel",
   "drain waits where cancel stops"
 )
 
-edge("kyoujin?::take", :pairs, "heikou::deadline", "waiting is bounded")
-edge("kyoujin?::bucket", :pairs, "kyoujin?::admit", "declare and use")
+edge("kyoujin::take", :pairs, "heikou::deadline", "waiting is bounded")
+edge("kyoujin::bucket", :pairs, "kyoujin::admit", "declare and use")
+
+edge("kyoujin::inject", :pairs, "kyoujin::breaker", "chaos exercises breakers")
+
+edge("kyoujin::bulkhead", :pairs, "kyoujin::enter", "declare and use")
 
 edge(
-  "kyoujin?::inject",
+  "kyoujin::shed",
   :pairs,
-  "kyoujin?::breaker",
-  "chaos exercises breakers"
-)
-
-edge("kyoujin?::bulkhead", :pairs, "kyoujin?::enter", "declare and use")
-
-edge(
-  "kyoujin?::shed",
-  :pairs,
-  "kyoujin?::pressure",
+  "kyoujin::pressure",
   "pressure decides what to refuse"
 )
 
-edge("kyoujin?::breaker", :pairs, "kyoujin?::protect", "declare and use")
-edge("kyoujin?::pressure", :pairs, "messeeji?::lag", "queue depth beside lag")
+edge("kyoujin::breaker", :pairs, "kyoujin::protect", "declare and use")
+edge("kyoujin::pressure", :pairs, "messeeji?::lag", "queue depth beside lag")
 
 edge(
-  "kyoujin?::bucket",
+  "kyoujin::bucket",
   :pairs,
   "shigoto::budget",
   "rate and parallelism bounds"
 )
 
-edge("kyoujin?::probe", :pairs, "shihyou::budget", "probes and objectives")
+edge("kyoujin::probe", :pairs, "shihyou::budget", "probes and objectives")
+
+edge("kyoujin::inject", :refines, "kyoujin::protect", "a wrapper around a call")
+
+edge("kyoujin::once", :refines, "kyoujin::seen?", "seen? plus run")
+edge("kyoujin::trip", :refines, "kyoujin::state", "forces a state")
+
+edge("kyoujin::protect", :requires, "kyoujin::breaker", "a breaker is required")
+
+edge("kyoujin::state", :requires, "kyoujin::breaker", "reads a breaker")
+edge("kyoujin::admit", :requires, "kyoujin::bucket", "takes from a bucket")
 
 edge(
-  "kyoujin?::inject",
-  :refines,
-  "kyoujin?::protect",
-  "a wrapper around a call"
-)
-
-edge("kyoujin?::once", :refines, "kyoujin?::seen?", "seen? plus run")
-edge("kyoujin?::trip", :refines, "kyoujin?::state", "forces a state")
-
-edge(
-  "kyoujin?::protect",
+  "kyoujin::enter",
   :requires,
-  "kyoujin?::breaker",
-  "a breaker is required"
-)
-
-edge("kyoujin?::state", :requires, "kyoujin?::breaker", "reads a breaker")
-edge("kyoujin?::admit", :requires, "kyoujin?::bucket", "takes from a bucket")
-
-edge(
-  "kyoujin?::enter",
-  :requires,
-  "kyoujin?::bulkhead",
+  "kyoujin::bulkhead",
   "needs the declared bound"
 )
 
 edge(
-  "kyoujin?::hedge",
+  "kyoujin::hedge",
   :requires,
-  "kyoujin?::key",
+  "kyoujin::key",
   "hedged calls must be idempotent"
 )
 
-edge("kyoujin?::once", :requires, "kyoujin?::key", "stored result per key")
-edge("kyoujin?::seen?", :requires, "kyoujin?::key", "asks about a key")
-edge("kyoujin?::quota", :requires, "kyoujin?::limiter", "reads a limiter")
-edge("kyoujin?::slow", :requires, "kyoujin?::pressure", "reacts to a level")
+edge("kyoujin::once", :requires, "kyoujin::key", "stored result per key")
+edge("kyoujin::seen?", :requires, "kyoujin::key", "asks about a key")
+edge("kyoujin::quota", :requires, "kyoujin::limiter", "reads a limiter")
+edge("kyoujin::slow", :requires, "kyoujin::pressure", "reacts to a level")

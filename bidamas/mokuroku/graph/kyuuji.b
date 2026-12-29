@@ -459,16 +459,16 @@ edge("kyuuji::metered", :composes, "keisoku?::render", "serves the exposition")
 edge(
   "kyuuji::shutdown",
   :composes,
-  "kyoujin?::drain",
+  "kyoujin::drain",
   "stop intake, finish in-flight"
 )
 
-edge("kyuuji::hook", :composes, "kyoujin?::once", "one effect per delivery id")
+edge("kyuuji::hook", :composes, "kyoujin::once", "one effect per delivery id")
 
 edge(
   "kyuuji::health",
   :composes,
-  "kyoujin?::ready?",
+  "kyoujin::ready?",
   "health answers from checks"
 )
 
@@ -647,7 +647,7 @@ edge("kyuuji::timeout", :refines, "kyuuji::wrap", "deadline wrap")
 edge(
   "kyuuji::throttle",
   :requires,
-  "kyoujin?::admit",
+  "kyoujin::admit",
   "asks the bucket per request"
 )
 

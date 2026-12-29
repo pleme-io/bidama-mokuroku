@@ -388,12 +388,7 @@ edge("heikou::run", :composes, "heikou::timeout", "bounded by a timeout")
 edge("heikou::deadline", :composes, "heikou::token", "expiry cancels the token")
 edge("heikou::all", :composes, "heikou::wait", "collect results")
 
-edge(
-  "heikou::throttle",
-  :composes,
-  "kyoujin?::bucket",
-  "rate cap from a bucket"
-)
+edge("heikou::throttle", :composes, "kyoujin::bucket", "rate cap from a bucket")
 
 edge("heikou::cancelled?", :guards, "heikou::cancel", "check before acting")
 edge("heikou::shield", :guards, "heikou::cancel", "work survives cancellation")
@@ -421,7 +416,7 @@ edge("heikou::deadline", :pairs, "heikou::remaining", "set and read the budget")
 edge(
   "heikou::map",
   :pairs,
-  "kyoujin?::bulkhead",
+  "kyoujin::bulkhead",
   "concurrency bound per resource"
 )
 

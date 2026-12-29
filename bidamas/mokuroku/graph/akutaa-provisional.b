@@ -642,7 +642,7 @@ edge(
 edge(
   "akutaa?::supervise",
   :pairs,
-  "kyoujin?::breaker",
+  "kyoujin::breaker",
   "restart storms trip a breaker"
 )
 

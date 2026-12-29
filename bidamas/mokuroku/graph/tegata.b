@@ -376,7 +376,7 @@ edge(
 edge(
   "tegata::read",
   :guards,
-  "ninshou?::caller",
+  "ninshou::caller",
   "token is one source of identity"
 )
 

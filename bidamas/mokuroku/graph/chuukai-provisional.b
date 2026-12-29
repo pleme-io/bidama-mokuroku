@@ -353,7 +353,7 @@ edge("chuukai?::purge", :pairs, "chuukai?::ttl", "invalidation beside expiry")
 edge(
   "chuukai?::forward",
   :pairs,
-  "kyoujin?::protect",
+  "kyoujin::protect",
   "upstream calls pass a breaker"
 )
 
@@ -382,8 +382,8 @@ edge(
 )
 
 edge("chuukai?::weigh", :refines, "chuukai?::route", "weighted route")
-edge("chuukai?::drain", :refines, "kyoujin?::drain", "drain for one target")
-edge("chuukai?::probe", :refines, "kyoujin?::probe", "a probe of one target")
+edge("chuukai?::drain", :refines, "kyoujin::drain", "drain for one target")
+edge("chuukai?::probe", :refines, "kyoujin::probe", "a probe of one target")
 
 edge(
   "chuukai?::eject",

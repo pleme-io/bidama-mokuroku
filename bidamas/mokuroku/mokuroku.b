@@ -2317,6 +2317,11 @@ def finds_edges(g)
   concat_lists(dangling, unknown)
 end
 
+@doc """
+exists_rows: the verbs the distribution must be able to load, `today: "exists:PACKAGE"`. A verb of a package that is built with blue and lives outside its distribution says `outside:PACKAGE`; blue never loads it, since blue is not built with it.
+
+    size(exists_rows({verbs: [{enabled: true, space: "a", verb: "x", today: "exists:a"}, {enabled: true, space: "b", verb: "y", today: "outside:b"}]})) #=> 1
+"""
 def exists_rows(g)
   filter(
     fn(r)
@@ -4370,6 +4375,12 @@ test "a graph read from TSV tables has no gloss column and is not held to g12"
   g = ux_graph(ux_rows)
   assert size(g[:spaces]) > 0
   assert finds_gloss(g) == []
+end
+
+test "no row of the committed graph is refused, a meaning kept in another repository's @doc aside"
+  g = graph_load(graph_home(getenv("BLUE_PATH", "")))
+  assert filter((r) -> first(r) != :no_meaning, g[:refusals]) == []
+  assert size(g[:edges]) > 100
 end
 
 test "every space of the committed graph states its meaning in its gloss"

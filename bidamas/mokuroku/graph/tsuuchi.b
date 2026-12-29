@@ -14,7 +14,7 @@ verb(
     shape: "channel(kind, config) -> channel",
     laterals: %w[capability config],
     fleet: nil,
-    today: "exists:tsuuchi",
+    today: "outside:tsuuchi",
     meaning: "Declare how one delivery kind is reached.",
     wave: 1,
     origin: "C"
@@ -29,7 +29,7 @@ verb(
     shape: "compose(parts) -> message",
     laterals: ["validate"],
     fleet: nil,
-    today: "exists:tsuuchi",
+    today: "outside:tsuuchi",
     meaning: "Build a MIME or payload message from parts.",
     wave: 2,
     origin: "C"
@@ -196,7 +196,7 @@ verb(
     shape: "validate(address, kind) -> address",
     laterals: %w[error validate],
     fleet: nil,
-    today: "exists:tsuuchi",
+    today: "outside:tsuuchi",
     meaning: "Check an email or phone number's form.",
     wave: 2,
     origin: "C"
@@ -250,12 +250,12 @@ edge(
 )
 
 edge("tsuuchi::parse", :pairs, "deeta::parse", "a message is data")
-edge("tsuuchi::send", :pairs, "kyoujin?::bucket", "senders are rate limited")
+edge("tsuuchi::send", :pairs, "kyoujin::bucket", "senders are rate limited")
 
 edge(
   "tsuuchi::send",
   :pairs,
-  "kyoujin?::once",
+  "kyoujin::once",
   "a key makes a send safe to retry"
 )
 

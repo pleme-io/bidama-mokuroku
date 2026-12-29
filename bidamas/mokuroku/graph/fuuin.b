@@ -723,7 +723,7 @@ edge("fuuin::zeroize", :pairs, "himitsu::reveal", "wipe after plain text use")
 edge(
   "fuuin::stretch",
   :pairs,
-  "ninshou?::protect",
+  "ninshou::protect",
   "password storage uses stretching"
 )
 

@@ -457,7 +457,7 @@ edge(
 edge(
   "goui?::with_lock",
   :pairs,
-  "kyoujin?::once",
+  "kyoujin::once",
   "lock or key for exactly-once"
 )
 

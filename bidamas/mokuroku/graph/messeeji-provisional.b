@@ -417,7 +417,7 @@ verb(
   }
 )
 
-edge("messeeji?::dedupe", :composes, "kyoujin?::seen?", "same seen-key idea")
+edge("messeeji?::dedupe", :composes, "kyoujin::seen?", "same seen-key idea")
 
 edge(
   "messeeji?::lag",
@@ -573,12 +573,12 @@ edge(
 edge(
   "messeeji?::publish",
   :pairs,
-  "kyoujin?::once",
+  "kyoujin::once",
   "publisher id makes it idempotent"
 )
 
-edge("messeeji?::info", :pairs, "kyoujin?::pressure", "depth feeds pressure")
-edge("messeeji?::lag", :pairs, "kyoujin?::pressure", "lag is a pressure signal")
+edge("messeeji?::info", :pairs, "kyoujin::pressure", "depth feeds pressure")
+edge("messeeji?::lag", :pairs, "kyoujin::pressure", "lag is a pressure signal")
 edge("messeeji?::nack", :pairs, "messeeji?::ack", "opposite verdicts")
 
 edge(

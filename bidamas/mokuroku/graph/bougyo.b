@@ -247,7 +247,7 @@ edge("bougyo::tls", :composes, "mimoto?::profile", "settings of the TLS level")
 edge(
   "bougyo::authenticate",
   :composes,
-  "ninshou?::caller",
+  "ninshou::caller",
   "identity from the request"
 )
 
@@ -259,7 +259,7 @@ edge(
 )
 
 edge("bougyo::headers", :pairs, "bougyo::csp", "csp is one of the headers")
-edge("bougyo::rate", :pairs, "ninshou?::strike", "lockout and request limits")
+edge("bougyo::rate", :pairs, "ninshou::strike", "lockout and request limits")
 edge("bougyo::broken", :refines, "jouka?::bound", "request-shaped bound")
 edge("bougyo::safe_id?", :refines, "jouka?::fits?", "id allow-list")
 

@@ -305,7 +305,7 @@ edge(
 edge(
   "shihyou::exhausted?",
   :guards,
-  "kyoujin?::shed",
+  "kyoujin::shed",
   "spent budget can trigger shedding"
 )
 

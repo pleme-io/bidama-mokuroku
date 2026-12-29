@@ -378,7 +378,7 @@ edge(
 edge(
   "sokketto?::certificate",
   :pairs,
-  "kyoujin?::probe",
+  "kyoujin::probe",
   "expiry is a health signal"
 )
 

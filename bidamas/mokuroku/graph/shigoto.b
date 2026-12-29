@@ -495,8 +495,8 @@ edge("shigoto::plan", :inverse, "shigoto::run", "the plan changes nothing")
 edge("shigoto::every", :pairs, "goui?::with_lock", "run one copy of a schedule")
 edge("shigoto::cancel", :pairs, "heikou::cancel", "run-level cancel")
 edge("shigoto::compensate", :pairs, "heikou::retry", "undos retried until done")
-edge("shigoto::enqueue", :pairs, "kyoujin?::key", "duplicate key is one job")
-edge("shigoto::backfill", :pairs, "kyoujin?::once", "each firing runs once")
+edge("shigoto::enqueue", :pairs, "kyoujin::key", "duplicate key is one job")
+edge("shigoto::backfill", :pairs, "kyoujin::once", "each firing runs once")
 
 edge(
   "shigoto::fail",
